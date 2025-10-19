@@ -1,0 +1,20 @@
+# Docker volumes are managed by Docker, no need to ignore oradata/
+
+# Ignore custom scripts directories (uncomment if you create them)
+# scripts/
+
+# Ignore log files
+*.log
+
+# Ignore environment files with sensitive data
+.env
+.env.local
+
+# Ignore backup files
+*.bak
+*.backup
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

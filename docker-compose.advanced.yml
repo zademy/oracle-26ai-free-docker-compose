@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  oracle-db:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: oracle-26ai-free
+    hostname: oracle-db
+    
+    ports:
+      - "${ORACLE_PORT:-1521}:1521"
+    
+    environment:
+      - ORACLE_PWD=${ORACLE_PWD:-OraclePassword123}
+      - ORACLE_CHARACTERSET=${ORACLE_CHARACTERSET:-AL32UTF8}
+      - ENABLE_ARCHIVELOG=${ENABLE_ARCHIVELOG:-true}
+      - ENABLE_FORCE_LOGGING=${ENABLE_FORCE_LOGGING:-true}
+    
+    volumes:
+      # Database persistence
+      - oracle-data:/opt/oracle/oradata
+      
+      # Setup scripts (run once after database creation)
+      - ./scripts/setup:/opt/oracle/scripts/setup:ro
+      
+      # Startup scripts (run on every container start)
+      - ./scripts/startup:/opt/oracle/scripts/startup:ro
+    
+    healthcheck:
+      test: ["CMD", "sh", "-c", "echo 'SELECT 1 FROM DUAL;' | sqlplus -s system/$$ORACLE_PWD@FREE"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    
+    restart: unless-stopped
+    
+    # Allocate more shared memory if needed
+    shm_size: 1gb
+    
+    networks:
+      - oracle-network
+    
+    # Optional: Labels for organization
+    labels:
+      - "app=oracle-database"
+      - "version=26ai-free"
+      - "environment=development"
+
+# Docker managed volume for database persistence
+volumes:
+  oracle-data:
+    driver: local
+
+networks:
+  oracle-network:
+    driver: bridge

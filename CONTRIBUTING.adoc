@@ -1,0 +1,315 @@
+= Contributing Guide
+:toc:
+:toc-placement!:
+
+¡Gracias por tu interés en contribuir a este proyecto! 🎉
+
+toc::[]
+
+== 🌟 Formas de Contribuir
+
+Hay muchas maneras de contribuir a este proyecto:
+
+=== 📝 Reportar Issues
+
+Si encuentras un problema o tienes una sugerencia:
+
+. Verifica que no exista un issue similar
+. Crea un nuevo issue describiendo claramente:
+   * El problema o sugerencia
+   * Pasos para reproducirlo (si es un bug)
+   * Resultado esperado vs resultado actual
+   * Versiones de software (Docker, Oracle, etc.)
+
+=== 💡 Sugerir Mejoras
+
+¿Tienes ideas para mejorar el proyecto?
+
+* Nuevos ejemplos de conexión para otros lenguajes
+* Mejoras en los scripts de gestión
+* Optimizaciones en la configuración Docker
+* Documentación adicional
+
+=== 🔧 Contribuir con Código
+
+==== Áreas donde puedes contribuir:
+
+* *Scripts de inicialización:* Nuevos scripts útiles en `scripts/setup/` o `scripts/startup/`
+* *Ejemplos de conexión:* Agregar ejemplos para más lenguajes/frameworks
+* *Documentación:* Mejorar o traducir la documentación existente
+* *Scripts de utilidad:* Nuevas herramientas en PowerShell/Bash
+* *Configuraciones:* Variantes de docker-compose para casos de uso específicos
+
+== 🚀 Proceso de Contribución
+
+=== 1. Fork y Clone
+
+[source,bash]
+----
+# Fork el repositorio en GitHub
+# Luego clona tu fork
+git clone https://github.com/TU_USUARIO/oracle-26.git
+cd oracle-26
+----
+
+=== 2. Crear una Rama
+
+[source,bash]
+----
+# Crea una rama descriptiva
+git checkout -b feature/nombre-de-tu-feature
+
+# O para correcciones de bugs
+git checkout -b fix/descripcion-del-bug
+----
+
+=== 3. Realizar Cambios
+
+* Sigue las convenciones de código existentes
+* Documenta tus cambios
+* Prueba que todo funciona correctamente
+
+=== 4. Commit
+
+Usa mensajes de commit descriptivos siguiendo https://www.conventionalcommits.org/[Conventional Commits]:
+
+[source,bash]
+----
+# Ejemplos de buenos mensajes
+git commit -m "feat: Agregar ejemplo de conexión para Ruby"
+git commit -m "docs: Mejorar documentación de backups"
+git commit -m "fix: Corregir script de startup en Windows"
+----
+
+==== Convenciones de Commit
+
+[cols="1,3"]
+|===
+| Tipo | Descripción
+
+| `feat:`
+| Nueva funcionalidad
+
+| `fix:`
+| Corrección de bugs
+
+| `docs:`
+| Cambios en documentación
+
+| `style:`
+| Formato, punto y coma faltantes, etc.
+
+| `refactor:`
+| Refactorización de código
+
+| `test:`
+| Agregar tests
+
+| `chore:`
+| Mantenimiento general
+|===
+
+=== 5. Push y Pull Request
+
+[source,bash]
+----
+# Push a tu fork
+git push origin feature/nombre-de-tu-feature
+
+# Crea un Pull Request en GitHub
+----
+
+== 📋 Guías de Estilo
+
+=== Scripts SQL
+
+[source,sql]
+----
+-- Usar comentarios descriptivos
+-- Usar mayúsculas para palabras clave SQL
+-- Indentar apropiadamente
+
+ALTER SESSION SET CONTAINER = FREEPDB1;
+
+CREATE TABLE mi_tabla (
+    id NUMBER PRIMARY KEY,
+    nombre VARCHAR2(100) NOT NULL,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+----
+
+=== Scripts PowerShell
+
+[source,powershell]
+----
+# Usar PascalCase para funciones
+# Usar $CamelCase para variables
+# Incluir comentarios descriptivos
+
+function Start-MyFunction {
+    param(
+        [string]$ParameterName
+    )
+    
+    Write-Host "Mensaje descriptivo" -ForegroundColor Green
+}
+----
+
+=== Documentación Markdown/AsciiDoc
+
+* Usar encabezados jerárquicos apropiados
+* Incluir ejemplos de código con syntax highlighting
+* Agregar emojis para mejor legibilidad (opcional)
+* Verificar links y referencias
+
+=== Docker Compose
+
+[source,yaml]
+----
+# Usar indentación de 2 espacios
+# Comentar secciones importantes
+# Mantener orden lógico de servicios
+
+services:
+  oracle-db:
+    # Comentario descriptivo
+    image: container-registry.oracle.com/database/free:latest
+    container_name: oracle-26ai-free
+----
+
+== ✅ Checklist antes de Submit
+
+Antes de enviar tu Pull Request, verifica:
+
+* [ ] El código funciona correctamente
+* [ ] Has probado los cambios localmente
+* [ ] La documentación está actualizada
+* [ ] Los commits tienen mensajes descriptivos
+* [ ] No hay conflictos con la rama principal
+* [ ] Has seguido las convenciones de código
+* [ ] Los archivos nuevos tienen la estructura apropiada
+
+== 🧪 Testing
+
+Si agregas nuevas funcionalidades:
+
+=== Scripts SQL
+Prueba en un contenedor limpio:
+
+[source,powershell]
+----
+docker-compose down
+docker volume rm oracle-26_oracle-data
+docker-compose up -d
+----
+
+=== Scripts PowerShell
+Prueba en PowerShell 5.1+ y PowerShell 7+
+
+=== Documentación
+Verifica que los links funcionen
+
+== 📚 Ejemplos de Contribuciones
+
+=== Agregar Ejemplo de Conexión
+
+. Edita `docs/CONNECTION_EXAMPLES.md`
+. Agrega una nueva sección con el lenguaje/framework
+. Incluye ejemplo de código funcional
+. Documenta dependencias necesarias
+. Prueba el ejemplo
+
+=== Crear Script de Setup
+
+[source,sql]
+----
+-- scripts/setup/05_mi_script.sql
+-- Descripción: Breve descripción de lo que hace
+
+ALTER SESSION SET CONTAINER = FREEPDB1;
+
+-- Tu código SQL aquí
+-- Incluye manejo de errores apropiado
+----
+
+=== Mejorar Documentación
+
+. Identifica área a mejorar
+. Edita el archivo Markdown/AsciiDoc correspondiente
+. Verifica formato y links
+. Considera agregar ejemplos visuales
+
+== 💬 Comunicación
+
+* *Issues:* Para reportar bugs o sugerir features
+* *Pull Requests:* Para contribuciones de código
+* *Discussions:* Para preguntas generales (si está habilitado)
+
+== 🎯 Prioridades Actuales
+
+Áreas donde especialmente necesitamos ayuda:
+
+=== Ejemplos de conexión para lenguajes adicionales
+
+* Ruby (ActiveRecord)
+* Rust
+* Kotlin
+* Scala
+
+=== Scripts de utilidad
+
+* Script de migración de datos
+* Script de performance tuning
+* Script de análisis de espacio
+
+=== Documentación
+
+* Traducción a otros idiomas
+* Guías de troubleshooting
+* Mejores prácticas de seguridad
+
+=== Configuraciones alternativas
+
+* Setup para Kubernetes
+* Setup para CI/CD pipelines
+* Setup para desarrollo local vs producción
+
+== ❓ Preguntas Frecuentes
+
+=== ¿Necesito saber Oracle Database para contribuir?
+
+No necesariamente. Puedes contribuir con:
+
+* Documentación
+* Scripts de gestión
+* Ejemplos de conexión (si conoces el lenguaje)
+* Mejoras en Docker Compose
+
+=== ¿Puedo contribuir si soy principiante?
+
+¡Absolutamente! Las contribuciones de principiantes son bienvenidas. Busca issues etiquetados como "good first issue".
+
+=== ¿Cuánto tiempo toma revisar un PR?
+
+Intentamos revisar Pull Requests dentro de 1-3 días.
+
+== 🙏 Reconocimientos
+
+Todos los contribuidores serán reconocidos en el proyecto. ¡Tu ayuda es valiosa!
+
+'''
+
+== 📖 Recursos Útiles
+
+* https://www.markdownguide.org/[Markdown Guide]
+* https://docs.asciidoctor.org/[AsciiDoc Documentation]
+* https://docs.docker.com/[Docker Documentation]
+* https://docs.oracle.com/en/database/[Oracle Database Documentation]
+* https://docs.microsoft.com/powershell/[PowerShell Documentation]
+* https://www.conventionalcommits.org/[Conventional Commits]
+
+'''
+
+*¡Gracias por contribuir!* 🎉
+
+NOTE: Este proyecto sigue el link:CODE_OF_CONDUCT.md[Código de Conducta de Contributor Covenant]. Al participar, se espera que cumplas con este código.
