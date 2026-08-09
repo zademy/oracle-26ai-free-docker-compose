@@ -1,129 +1,129 @@
-# Licencias
+# Licenses
 
-Este proyecto contiene configuraciones y documentación para trabajar con Oracle Database 26ai Free.
+This project contains configurations and documentation for working with Oracle Database 26ai Free.
 
-## ⚠️ ADVERTENCIA IMPORTANTE - SOLO DESARROLLO
+## IMPORTANT WARNING - DEVELOPMENT ONLY
 
-**ESTE PROYECTO ESTÁ DISEÑADO EXCLUSIVAMENTE PARA AMBIENTES DE DESARROLLO Y PRUEBAS.**
+**THIS PROJECT IS DESIGNED EXCLUSIVELY FOR DEVELOPMENT AND TESTING ENVIRONMENTS.**
 
-### 🚫 NO USAR EN PRODUCCIÓN
+### DO NOT USE IN PRODUCTION
 
-- ❌ **Estas configuraciones NO deben utilizarse en ambientes productivos**
-- ❌ **No están optimizadas para seguridad en producción**
-- ❌ **No incluyen hardening ni configuraciones empresariales**
-- ❌ **Las credenciales de ejemplo son inseguras para producción**
+- These configurations MUST NOT be used in production environments
+- They are not optimized for production security
+- They do not include hardening or enterprise configurations
+- The example credentials are insecure for production
 
-### ✅ Uso Permitido
+### Permitted Use
 
-- ✅ Ambientes de **desarrollo local**
-- ✅ Ambientes de **pruebas y testing**
-- ✅ **Aprendizaje** y capacitación
-- ✅ **Prototipado** y experimentación
-- ✅ Ambientes de **CI/CD no productivos**
+- **Local development** environments
+- **Testing** environments
+- **Learning** and training
+- **Prototyping** and experimentation
+- **Non-production CI/CD** environments
 
 ---
 
 ## Oracle Database 26ai Free
 
-Oracle Database 26ai Free está sujeto a la **Oracle Free Use Terms and Conditions (FUTC)**.
+Oracle Database 26ai Free is subject to the **Oracle Free Use Terms and Conditions (FUTC)**.
 
-**IMPORTANTE:** Debes cumplir con los términos y políticas de Oracle. Este proyecto no modifica ni exime de las responsabilidades de licenciamiento de Oracle.
+**IMPORTANT:** You must comply with Oracle's terms and policies. This project does not modify or exempt you from Oracle's licensing responsibilities.
 
-### ⚠️ Para Uso en Producción
+### For Production Use
 
-Si planeas usar Oracle Database en ambientes productivos, ES TU RESPONSABILIDAD:
+If you plan to use Oracle Database in production environments, IT IS YOUR RESPONSIBILITY TO:
 
-1. **Consultar y cumplir las políticas oficiales de Oracle**
-2. **Revisar y aceptar los términos de licenciamiento de Oracle**
-3. **Considerar Oracle Enterprise Edition o Cloud Services según tus necesidades**
-4. **Implementar configuraciones de seguridad apropiadas para producción**
-5. **Contratar soporte técnico profesional**
-6. **Cumplir con todas las regulaciones, auditorías y mejores prácticas empresariales**
+1. **Consult and comply with Oracle's official policies**
+2. **Review and accept Oracle's licensing terms**
+3. **Consider Oracle Enterprise Edition or Cloud Services according to your needs**
+4. **Implement security configurations appropriate for production**
+5. **Hire professional technical support**
+6. **Comply with all regulations, audits, and enterprise best practices**
 
-### Recursos Oficiales
+### Official Resources
 
 - [Oracle Database Free Download](https://www.oracle.com/database/free/get-started/)
 - [Oracle Free Use Terms and Conditions](https://www.oracle.com/downloads/licenses/oracle-free-license.html)
 - [Oracle Container Registry Terms](https://container-registry.oracle.com)
 
-## Configuraciones y Documentación de este Proyecto
+## Project Configurations and Documentation
 
-Los archivos de configuración Docker Compose, scripts y documentación en este repositorio están disponibles **sin fines de lucro** para la comunidad.
+The Docker Compose configuration files, scripts, and documentation in this repository are available **non-commercially** for the community.
 
-**Autor:** Deep  
-**Fecha:** 2025-10-19  
-**Propósito:** Educativo y de desarrollo únicamente
+**Author:** Deep  
+**Date:** 2025-10-19  
+**Purpose:** Educational and development only
 
-### Permisos
+### Permissions
 
-Se concede permiso para:
-- ✅ Usar estas configuraciones en **proyectos de desarrollo y aprendizaje**
-- ✅ Modificar y adaptar según necesidades de **desarrollo**
-- ✅ Distribuir y compartir con **fines educativos**
-- ✅ Incluir en proyectos de código abierto o privados **no productivos**
+Permission is granted to:
+- Use these configurations in **development and learning projects**
+- Modify and adapt them for **development** needs
+- Distribute and share them for **educational purposes**
+- Include them in non-production **open-source or private projects**
 
-### Restricciones y Limitaciones
+### Restrictions and Limitations
 
-- 🚫 **NO usar en ambientes de producción sin realizar las modificaciones necesarias**
-- 🚫 **NO usar para fines comerciales de producción sin consultar con Oracle**
-- ⚠️ Se proporciona "tal cual", **sin garantías de ningún tipo**
-- ⚠️ **Sin garantía de seguridad, rendimiento o disponibilidad**
-- ⚠️ El autor **no se hace responsable** de problemas derivados del uso
-- ⚠️ Oracle Database sigue sujeto a sus propias licencias y políticas
-- ⚠️ **El usuario es completamente responsable** del cumplimiento de las políticas de Oracle
-
----
-
-## Marcas Registradas
-
-- Oracle y Java son marcas registradas de Oracle Corporation
-- Docker es una marca registrada de Docker, Inc.
-- Otras marcas mencionadas son propiedad de sus respectivos dueños
+- DO NOT use in production environments without making the necessary modifications
+- DO NOT use for commercial production purposes without consulting Oracle
+- Provided "as is", **without any warranty of any kind**
+- **No warranty** of security, performance, or availability
+- The author **is not liable** for problems arising from its use
+- Oracle Database remains subject to its own licenses and policies
+- **The user is entirely responsible** for compliance with Oracle's policies
 
 ---
 
-## Descargo de Responsabilidad
+## Trademarks
 
-### Afiliación con Oracle
-
-Este proyecto **NO** está:
-- ❌ Afiliado con Oracle Corporation
-- ❌ Asociado con Oracle Corporation
-- ❌ Autorizado oficialmente por Oracle Corporation
-- ❌ Respaldado por Oracle Corporation
-- ❌ Oficialmente conectado con Oracle Corporation
-
-La documentación y configuraciones son realizadas de forma **independiente** y están destinadas **únicamente** para fines educativos y de desarrollo.
-
-### Descargo de Responsabilidad Legal
-
-**AL USAR ESTE PROYECTO, USTED ACEPTA QUE:**
-
-1. **Uso bajo su propio riesgo**: El autor no asume ninguna responsabilidad por daños, pérdidas o problemas derivados del uso de estas configuraciones.
-
-2. **Ambientes de desarrollo únicamente**: Estas configuraciones están diseñadas para desarrollo. Cualquier uso en producción es bajo su exclusiva responsabilidad.
-
-3. **Cumplimiento de licencias**: Es su responsabilidad cumplir con todas las licencias de Oracle, términos de servicio y políticas aplicables.
-
-4. **Sin garantías**: No se proporciona ninguna garantía explícita o implícita de funcionamiento, seguridad, rendimiento o idoneidad para ningún propósito.
-
-5. **Sin fines de lucro**: Este proyecto se proporciona sin fines de lucro, con propósitos educativos y de contribución a la comunidad.
-
-6. **Deslinde de responsabilidad**: El autor queda completamente deslindado de cualquier responsabilidad si usted decide usar estas configuraciones en ambientes productivos o para cualquier otro fin no contemplado.
-
-7. **Responsabilidad del usuario**: Usted es el único responsable de:
-   - Implementar medidas de seguridad apropiadas
-   - Cumplir con las políticas de Oracle para uso productivo
-   - Obtener las licencias necesarias para uso comercial/productivo
-   - Realizar pruebas exhaustivas antes de cualquier implementación
-   - Consultar con profesionales calificados para ambientes críticos
+- Oracle and Java are registered trademarks of Oracle Corporation
+- Docker is a registered trademark of Docker, Inc.
+- Other trademarks mentioned are the property of their respective owners
 
 ---
 
-## Contacto
+## Disclaimer
 
-Para preguntas sobre Oracle Database, contacta directamente con Oracle:
+### Affiliation with Oracle
+
+This project is **NOT**:
+- Affiliated with Oracle Corporation
+- Associated with Oracle Corporation
+- Officially authorized by Oracle Corporation
+- Endorsed by Oracle Corporation
+- Officially connected with Oracle Corporation
+
+The documentation and configurations are produced **independently** and are intended **solely** for educational and development purposes.
+
+### Legal Disclaimer
+
+**BY USING THIS PROJECT, YOU ACCEPT THAT:**
+
+1. **Use at your own risk**: The author assumes no liability for damages, losses, or problems arising from the use of these configurations.
+
+2. **Development environments only**: These configurations are designed for development. Any production use is your exclusive responsibility.
+
+3. **License compliance**: It is your responsibility to comply with all Oracle licenses, terms of service, and applicable policies.
+
+4. **No warranties**: No explicit or implicit warranty of functionality, security, performance, or suitability for any purpose is provided.
+
+5. **Non-commercial**: This project is provided non-commercially, for educational purposes and community contribution.
+
+6. **Release from liability**: The author is completely released from any liability if you decide to use these configurations in production environments or for any other purpose not contemplated.
+
+7. **User responsibility**: You are solely responsible for:
+   - Implementing appropriate security measures
+   - Complying with Oracle's policies for production use
+   - Obtaining the necessary licenses for commercial/production use
+   - Performing exhaustive testing before any deployment
+   - Consulting qualified professionals for critical environments
+
+---
+
+## Contact
+
+For questions about Oracle Database, contact Oracle directly:
 - [Oracle Support](https://www.oracle.com/support/)
 - [Oracle Community](https://community.oracle.com/)
 
-Para preguntas sobre estas configuraciones, consulta la documentación incluida en el proyecto.
+For questions about these configurations, consult the documentation included in the project.

@@ -1,74 +1,90 @@
 # Changelog
 
-Todos los cambios notables en este proyecto serán documentados en este archivo.
+All notable changes to this project will be documented in this file.
 
-El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [1.0.0] - 2025-10-19
+## [Unreleased]
 
-### ✨ Añadido
+### Changed
 
-#### Configuración Docker
-- `docker-compose.yml` - Configuración básica de Docker Compose
-- `docker-compose.advanced.yml` - Configuración avanzada con variables de entorno
-- `.env.example` - Plantilla de variables de entorno
-- `.gitignore` - Exclusión de archivos sensibles
-
-#### Scripts de Gestión
-- `manage.ps1` - Script PowerShell para gestión del contenedor
-  - Comandos: start, stop, restart, status, logs, connect, password, clean
-
-#### Scripts de Inicialización
-- `scripts/setup/01_create_tablespaces.sql` - Creación de tablespaces personalizados
-- `scripts/setup/02_create_dev_user.sql` - Creación de usuario de desarrollo con schema completo
-- `scripts/startup/00_configure_listener.sh` - Configuración de listener para conexiones remotas
-- `scripts/startup/01_startup_checks.sql` - Verificaciones de salud al inicio
-
-#### Documentación
-- `README.md` - Documentación principal con inicio rápido
-- `docs/CONNECTION_EXAMPLES.md` - Ejemplos de conexión para múltiples lenguajes
-  - Java, Python, Node.js, .NET, PHP, Go, Spring Boot
-- `docs/DOCKER_VOLUMES.md` - Guía completa de gestión de volúmenes
-- `docs/README.md` - Índice de documentación
-- `scripts/README.md` - Guía de scripts de inicialización
-- `CHANGELOG.md` - Registro de cambios
-
-### 🔧 Configuraciones
-
-#### Base de Datos
-- Puerto expuesto: 1521
-- Servicios: FREE (CDB), FREEPDB1 (PDB)
-- Usuarios: SYS, SYSTEM, PDBADMIN
-- Character set: AL32UTF8
-- Archive log: Habilitado
-- Force logging: Habilitado
-
-#### Docker
-- Imagen: `container-registry.oracle.com/database/free:latest`
-- Volumen administrado por Docker: `oracle-data`
-- Health checks configurados
-- Red tipo bridge
-- Sin limitaciones de recursos (CPU/RAM)
-- Shared memory: 1GB
-
-### 📋 Características Principales
-
-- ✅ Persistencia de datos con volúmenes Docker
-- ✅ Scripts personalizados de setup y startup
-- ✅ Configuración mediante variables de entorno
-- ✅ Health checks automáticos
-- ✅ Backup y restauración documentados
-- ✅ Ejemplos de conexión para 7+ lenguajes
-- ✅ Script de gestión PowerShell
-- ✅ Documentación completa en español
+#### Consolidation
+- Merged `docker-compose.yml` and `docker-compose.advanced.yml` into a single `docker-compose.yml` configured via `.env`
+- All configuration now driven by `${VAR:-default}` environment variable interpolation
+- Healthcheck now targets FREEPDB1 (PDB) instead of FREE (CDB)
+- Added resource limits (2 CPU / 2GB), `init: true`, `ulimits`, and an explicit network name
+- `ENABLE_ARCHIVELOG` default changed from `true` to `false`
+- Volume renamed to `oracle-26ai-free_oracle-data`
+- All documentation translated to English and emojis removed
+- Deleted obsolete `docs/RESUMEN_ACTUALIZACION.md`
 
 ---
 
-## Tipos de Cambios
+## [1.0.0] - 2025-10-19
 
-- `✨ Añadido` - Para nuevas funcionalidades
-- `🔧 Cambiado` - Para cambios en funcionalidades existentes
-- `⚠️ Deprecado` - Para funcionalidades que se eliminarán pronto
-- `🗑️ Eliminado` - Para funcionalidades eliminadas
-- `🐛 Corregido` - Para corrección de errores
-- `🔒 Seguridad` - Para vulnerabilidades de seguridad
+### Added
+
+#### Docker Configuration
+- `docker-compose.yml` - Basic Docker Compose configuration
+- `docker-compose.advanced.yml` - Advanced configuration with environment variables
+- `.env.example` - Environment variable template
+- `.gitignore` - Exclusion of sensitive files
+
+#### Management Scripts
+- `manage.ps1` - PowerShell script for container management
+  - Commands: start, stop, restart, status, logs, connect, password, clean
+
+#### Initialization Scripts
+- `scripts/setup/01_create_tablespaces.sql` - Creation of custom tablespaces
+- `scripts/setup/02_create_dev_user.sql` - Creation of a development user with a full schema
+- `scripts/startup/00_configure_listener.sh` - Listener configuration for remote connections
+- `scripts/startup/01_startup_checks.sql` - Health checks at startup
+
+#### Documentation
+- `README.md` - Main documentation with quick start
+- `docs/CONNECTION_EXAMPLES.md` - Connection examples for multiple languages
+  - Java, Python, Node.js, .NET, PHP, Go, Spring Boot
+- `docs/DOCKER_VOLUMES.md` - Complete volume management guide
+- `docs/README.md` - Documentation index
+- `scripts/README.md` - Initialization scripts guide
+- `CHANGELOG.md` - Change log
+
+### Configuration
+
+#### Database
+- Exposed port: 1521
+- Services: FREE (CDB), FREEPDB1 (PDB)
+- Users: SYS, SYSTEM, PDBADMIN
+- Character set: AL32UTF8
+- Archive log: Enabled
+- Force logging: Enabled
+
+#### Docker
+- Image: `container-registry.oracle.com/database/free:latest`
+- Docker-managed volume: `oracle-data`
+- Health checks configured
+- Bridge network
+- No resource limits (CPU/RAM)
+- Shared memory: 1GB
+
+### Key Features
+
+- Data persistence with Docker volumes
+- Custom setup and startup scripts
+- Configuration via environment variables
+- Automatic health checks
+- Documented backup and restore
+- Connection examples for 7+ languages
+- PowerShell management script
+- Complete documentation
+
+---
+
+## Change Types
+
+- `Added` - For new features
+- `Changed` - For changes in existing functionality
+- `Deprecated` - For features that will be removed soon
+- `Removed` - For features removed
+- `Fixed` - For bug fixes
+- `Security` - For security vulnerabilities

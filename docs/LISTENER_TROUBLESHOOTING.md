@@ -1,42 +1,42 @@
-# Verificación de Listener y Conectividad
+# Listener and Connectivity Verification
 
-Este documento te ayuda a verificar que el Oracle Listener está configurado correctamente y que puedes conectarte remotamente.
+This document helps you verify that the Oracle Listener is configured correctly and that you can connect remotely.
 
-## 🔍 Verificar Estado del Listener
+## Verify Listener Status
 
-### Desde PowerShell (fuera del contenedor)
+### From PowerShell (outside the container)
 
 ```powershell
-# Ver estado del listener
+# Check listener status
 docker exec oracle-26ai-free lsnrctl status
 
-# Ver servicios registrados
+# Check registered services
 docker exec oracle-26ai-free lsnrctl services
 
-# Ver logs del script de configuración
+# Check configuration script logs
 docker logs oracle-26ai-free | Select-String "Listener"
 ```
 
-### Desde dentro del contenedor
+### From inside the container
 
 ```powershell
-# Entrar al contenedor
+# Enter the container
 docker exec -it oracle-26ai-free bash
 
-# Verificar listener
+# Verify listener
 lsnrctl status
 lsnrctl services
 
-# Ver configuración del listener
+# View listener configuration
 cat /opt/oracle/product/23ai/dbhomeFree/network/admin/listener.ora
 
-# Ver configuración de tnsnames
+# View tnsnames configuration
 cat /opt/oracle/product/23ai/dbhomeFree/network/admin/tnsnames.ora
 ```
 
-## ✅ Salida Esperada
+## Expected Output
 
-Cuando el listener está correctamente configurado, deberías ver:
+When the listener is correctly configured, you should see:
 
 ```
 LSNRCTL for Linux: Version 23.0.0.0.0 - for Oracle Cloud and Engineered Systems on 19-OCT-2025 12:00:00
@@ -64,32 +64,32 @@ Service "FREEPDB1" has 1 instance(s).
 The command completed successfully
 ```
 
-**Puntos clave a verificar:**
-- ✅ `HOST=0.0.0.0` (no localhost o 127.0.0.1)
-- ✅ `PORT=1521`
-- ✅ Service "FREE" status READY
-- ✅ Service "FREEPDB1" status READY
+**Key points to verify:**
+- `HOST=0.0.0.0` (not localhost or 127.0.0.1)
+- `PORT=1521`
+- Service "FREE" status READY
+- Service "FREEPDB1" status READY
 
-## 🧪 Probar Conectividad
+## Test Connectivity
 
-### 1. Desde el host con SQL*Plus
+### 1. From the host with SQL*Plus
 
 ```powershell
-# Probar conexión al CDB
+# Test connection to the CDB
 sqlplus system/OraclePassword123@//localhost:1521/FREE
 
-# Probar conexión al PDB
+# Test connection to the PDB
 sqlplus pdbadmin/OraclePassword123@//localhost:1521/FREEPDB1
 ```
 
-### 2. Desde el host con telnet
+### 2. From the host with telnet
 
 ```powershell
-# Verificar que el puerto está abierto
+# Verify the port is open
 Test-NetConnection -ComputerName localhost -Port 1521
 ```
 
-**Salida esperada:**
+**Expected output:**
 ```
 ComputerName     : localhost
 RemoteAddress    : ::1
@@ -99,153 +99,153 @@ SourceAddress    : ::1
 TcpTestSucceeded : True
 ```
 
-### 3. Desde el host con PowerShell
+### 3. From the host with PowerShell
 
 ```powershell
-# Test de conexión TCP
+# TCP connection test
 $connection = New-Object System.Net.Sockets.TcpClient("localhost", 1521)
 if ($connection.Connected) {
-    Write-Host "✓ Puerto 1521 está accesible" -ForegroundColor Green
+    Write-Host "Port 1521 is reachable" -ForegroundColor Green
     $connection.Close()
 } else {
-    Write-Host "✗ Puerto 1521 NO está accesible" -ForegroundColor Red
+    Write-Host "Port 1521 is NOT reachable" -ForegroundColor Red
 }
 ```
 
-## 🔧 Solución de Problemas
+## Troubleshooting
 
-### Problema: "ORA-12541: Cannot connect" desde otro equipo en la red
+### Problem: "ORA-12541: Cannot connect" from another machine on the network
 
-**Síntoma:** No puedes conectarte desde otro equipo usando la IP del servidor (ej: 192.168.50.90)
+**Symptom:** You cannot connect from another machine using the server's IP (e.g. 192.168.50.90)
 
-**Causa:** Firewall de Windows bloqueando conexiones entrantes en el puerto 1521
+**Cause:** Windows Firewall blocking inbound connections on port 1521
 
-**Solución Rápida:**
+**Quick fix:**
 
-1. **Ejecutar el script de configuración de firewall** (como Administrador):
+1. **Run the firewall configuration script** (as Administrator):
    ```powershell
    .\configure-firewall.ps1
    ```
 
-2. **Verificar que se creó la regla:**
+2. **Verify the rule was created:**
    ```powershell
    Get-NetFirewallRule -DisplayName "Oracle Database 1521"
    ```
 
-3. **Probar desde el otro equipo:**
+3. **Test from the other machine:**
    ```bash
-   # Probar conectividad TCP
+   # Test TCP connectivity
    telnet 192.168.50.90 1521
    
-   # O con PowerShell
+   # Or with PowerShell
    Test-NetConnection -ComputerName 192.168.50.90 -Port 1521
    
-   # Conectar con SQL*Plus
+   # Connect with SQL*Plus
    sqlplus devuser/DevPassword123@//192.168.50.90:1521/FREEPDB1
    ```
 
-**Diagnóstico paso a paso:**
+**Step-by-step diagnosis:**
 
 ```powershell
-# 1. Verificar que Docker expone el puerto
+# 1. Verify Docker exposes the port
 docker port oracle-26ai-free
-# Debe mostrar: 1521/tcp -> 0.0.0.0:1521
+# Should show: 1521/tcp -> 0.0.0.0:1521
 
-# 2. Verificar que el listener escucha en 0.0.0.0
+# 2. Verify the listener is bound to 0.0.0.0
 docker exec oracle-26ai-free lsnrctl status
-# Debe mostrar: (HOST=0.0.0.0)(PORT=1521)
+# Should show: (HOST=0.0.0.0)(PORT=1521)
 
-# 3. Obtener tu IP local
+# 3. Get your local IP
 ipconfig | Select-String "IPv4"
 
-# 4. Probar conexión local
+# 4. Test local connection
 Test-NetConnection -ComputerName localhost -Port 1521
 
-# 5. Probar conexión por IP
-Test-NetConnection -ComputerName <TU_IP> -Port 1521
+# 5. Test connection by IP
+Test-NetConnection -ComputerName <YOUR_IP> -Port 1521
 
-# 6. Si falla el paso 5, configurar firewall
+# 6. If step 5 fails, configure the firewall
 .\configure-firewall.ps1
 ```
 
-### Problema: "No listener" o "Connection refused"
+### Problem: "No listener" or "Connection refused"
 
-**Causa:** El listener no está corriendo o no está configurado correctamente.
+**Cause:** The listener is not running or is not configured correctly.
 
-**Solución 1:** Reiniciar el contenedor
+**Fix 1:** Restart the container
 ```powershell
 docker-compose restart
 ```
 
-**Solución 2:** Verificar logs
+**Fix 2:** Check the logs
 ```powershell
 docker logs oracle-26ai-free
 ```
 
-**Solución 3:** Ejecutar manualmente el script de configuración
+**Fix 3:** Manually run the configuration script
 ```powershell
 docker exec oracle-26ai-free /bin/bash /opt/oracle/scripts/startup/00_configure_listener.sh
 ```
 
-### Problema: "ORA-12514: TNS:listener does not currently know of service"
+### Problem: "ORA-12514: TNS:listener does not currently know of service"
 
-**Causa:** El servicio no está registrado con el listener.
+**Cause:** The service is not registered with the listener.
 
-**Solución 1:** Verificar servicios
+**Fix 1:** Check the services
 ```powershell
 docker exec oracle-26ai-free lsnrctl services
 ```
 
-**Solución 2:** Esperar unos minutos
-El registro puede tardar 1-2 minutos después del inicio.
+**Fix 2:** Wait a few minutes
+Registration may take 1-2 minutes after startup.
 
-**Solución 3:** Forzar registro
+**Fix 3:** Force registration
 ```powershell
 docker exec -it oracle-26ai-free sqlplus / as sysdba
 SQL> ALTER SYSTEM REGISTER;
 SQL> EXIT;
 
-# Verificar nuevamente
+# Verify again
 docker exec oracle-26ai-free lsnrctl services
 ```
 
-### Problema: El listener escucha en localhost en lugar de 0.0.0.0
+### Problem: The listener is bound to localhost instead of 0.0.0.0
 
-**Causa:** El archivo listener.ora no se aplicó correctamente.
+**Cause:** The listener.ora file was not applied correctly.
 
-**Solución:** Reconfigurar manualmente
+**Fix:** Reconfigure manually
 ```powershell
-# Ejecutar el script de configuración
+# Run the configuration script
 docker exec oracle-26ai-free /bin/bash /opt/oracle/scripts/startup/00_configure_listener.sh
 
-# Reiniciar listener
+# Restart the listener
 docker exec oracle-26ai-free lsnrctl stop
 docker exec oracle-26ai-free lsnrctl start
 ```
 
-### Problema: Firewall bloqueando el puerto 1521
+### Problem: Firewall blocking port 1521
 
-**Causa:** El Firewall de Windows bloquea conexiones entrantes desde otros equipos.
+**Cause:** Windows Firewall blocks inbound connections from other machines.
 
-**Síntoma:** `ORA-12541: Cannot connect. No listener at host` desde otro equipo en la red.
+**Symptom:** `ORA-12541: Cannot connect. No listener at host` from another machine on the network.
 
-**Solución 1: Ejecutar script de configuración de firewall (RECOMENDADO)**
+**Fix 1: Run the firewall configuration script (RECOMMENDED)**
 
 ```powershell
-# Ejecutar como Administrador
+# Run as Administrator
 .\configure-firewall.ps1
 ```
 
-Este script:
-- ✅ Crea regla de firewall automáticamente
-- ✅ Verifica la configuración
-- ✅ Muestra tus direcciones IP
-- ✅ Prueba la conectividad
+This script:
+- Creates the firewall rule automatically
+- Verifies the configuration
+- Shows your IP addresses
+- Tests connectivity
 
-**Solución 2: Configuración manual del firewall**
+**Fix 2: Manual firewall configuration**
 
 ```powershell
-# Ejecutar como Administrador
+# Run as Administrator
 New-NetFirewallRule -DisplayName "Oracle Database 1521" `
     -Direction Inbound `
     -Protocol TCP `
@@ -254,82 +254,82 @@ New-NetFirewallRule -DisplayName "Oracle Database 1521" `
     -Profile Any
 ```
 
-**Solución 3: Usar GUI de Windows Firewall**
+**Fix 3: Use the Windows Firewall GUI**
 
-1. Abrir "Windows Defender Firewall with Advanced Security"
-2. Click en "Inbound Rules" → "New Rule"
-3. Seleccionar "Port" → Next
-4. TCP, Specific local ports: `1521` → Next
-5. Allow the connection → Next
-6. Aplicar a: Domain, Private, Public → Next
-7. Name: `Oracle Database 1521` → Finish
+1. Open "Windows Defender Firewall with Advanced Security"
+2. Click "Inbound Rules" -> "New Rule"
+3. Select "Port" -> Next
+4. TCP, Specific local ports: `1521` -> Next
+5. Allow the connection -> Next
+6. Apply to: Domain, Private, Public -> Next
+7. Name: `Oracle Database 1521` -> Finish
 
-**Verificar regla creada:**
+**Verify the created rule:**
 
 ```powershell
 Get-NetFirewallRule -DisplayName "Oracle Database 1521" | Get-NetFirewallPortFilter
 ```
 
-## 📋 Checklist de Verificación
+## Verification Checklist
 
-Usa este checklist para verificar que todo está funcionando:
+Use this checklist to verify that everything is working:
 
-- [ ] Contenedor está corriendo: `docker ps`
-- [ ] Estado es `healthy`: `docker ps` muestra `(healthy)`
-- [ ] Puerto 1521 está mapeado: `docker port oracle-26ai-free`
-- [ ] Listener está corriendo: `docker exec oracle-26ai-free lsnrctl status`
-- [ ] Listener escucha en 0.0.0.0: verificar `Listening Endpoints`
-- [ ] Servicio FREE está READY: `docker exec oracle-26ai-free lsnrctl services`
-- [ ] Servicio FREEPDB1 está READY: verificar en services
-- [ ] Puerto 1521 es accesible: `Test-NetConnection localhost -Port 1521`
-- [ ] SQL*Plus puede conectarse: `sqlplus system/OraclePassword123@//localhost:1521/FREE`
+- [ ] Container is running: `docker ps`
+- [ ] State is `healthy`: `docker ps` shows `(healthy)`
+- [ ] Port 1521 is mapped: `docker port oracle-26ai-free`
+- [ ] Listener is running: `docker exec oracle-26ai-free lsnrctl status`
+- [ ] Listener bound to 0.0.0.0: check `Listening Endpoints`
+- [ ] Service FREE is READY: `docker exec oracle-26ai-free lsnrctl services`
+- [ ] Service FREEPDB1 is READY: check in services
+- [ ] Port 1521 is reachable: `Test-NetConnection localhost -Port 1521`
+- [ ] SQL*Plus can connect: `sqlplus system/OraclePassword123@//localhost:1521/FREE`
 
-## 🎯 Comandos Rápidos de Diagnóstico
+## Quick Diagnostic Commands
 
 ```powershell
-# Script completo de diagnóstico
-Write-Host "`n=== DIAGNÓSTICO DE CONECTIVIDAD ===" -ForegroundColor Cyan
+# Full diagnostic script
+Write-Host "`n=== CONNECTIVITY DIAGNOSTICS ===" -ForegroundColor Cyan
 
-Write-Host "`n1. Estado del contenedor:" -ForegroundColor Yellow
+Write-Host "`n1. Container status:" -ForegroundColor Yellow
 docker ps --filter name=oracle-26ai-free
 
-Write-Host "`n2. Puertos expuestos:" -ForegroundColor Yellow
+Write-Host "`n2. Exposed ports:" -ForegroundColor Yellow
 docker port oracle-26ai-free
 
-Write-Host "`n3. Estado del listener:" -ForegroundColor Yellow
+Write-Host "`n3. Listener status:" -ForegroundColor Yellow
 docker exec oracle-26ai-free lsnrctl status
 
-Write-Host "`n4. Servicios registrados:" -ForegroundColor Yellow
+Write-Host "`n4. Registered services:" -ForegroundColor Yellow
 docker exec oracle-26ai-free lsnrctl services
 
-Write-Host "`n5. Test de puerto:" -ForegroundColor Yellow
+Write-Host "`n5. Port test:" -ForegroundColor Yellow
 Test-NetConnection -ComputerName localhost -Port 1521
 
-Write-Host "`n=== FIN DEL DIAGNÓSTICO ===" -ForegroundColor Cyan
+Write-Host "`n=== END OF DIAGNOSTICS ===" -ForegroundColor Cyan
 ```
 
-## 🔗 Referencias
+## References
 
-- [Documentación Oracle Listener](https://docs.oracle.com/en/database/oracle/oracle-database/23/netag/)
+- [Oracle Listener Documentation](https://docs.oracle.com/en/database/oracle/oracle-database/23/netag/)
 - [Troubleshooting Oracle Net](https://docs.oracle.com/en/database/oracle/oracle-database/23/netrf/)
 - [Docker Networking](https://docs.docker.com/network/)
 
 ---
 
-## 💡 Notas Importantes
+## Important Notes
 
-1. **El script `00_configure_listener.sh` se ejecuta automáticamente** en cada inicio del contenedor.
+1. **The `00_configure_listener.sh` script runs automatically** on every container start.
 
-2. **Si modificas manualmente listener.ora**, los cambios se perderán al reiniciar porque el script lo sobrescribe.
+2. **If you manually modify listener.ora**, the changes will be lost on restart because the script overwrites it.
 
-3. **Para cambios permanentes**, edita el archivo:
+3. **For permanent changes**, edit the file:
    ```
    scripts/startup/00_configure_listener.sh
    ```
 
-4. **El listener puede tardar 30-60 segundos** en estar completamente listo después del inicio del contenedor.
+4. **The listener may take 30-60 seconds** to be fully ready after the container starts.
 
-5. **Si usas Docker Desktop en Windows**, asegúrate de que:
-   - WSL 2 está actualizado
-   - Docker Desktop tiene permisos de red
-   - No hay VPN interfiriendo con localhost
+5. **If you use Docker Desktop on Windows**, make sure that:
+   - WSL 2 is up to date
+   - Docker Desktop has network permissions
+   - No VPN is interfering with localhost

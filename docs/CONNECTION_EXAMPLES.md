@@ -1,11 +1,11 @@
 # Oracle Database Connection Examples
 
-Este documento contiene ejemplos de conexión a Oracle Database 26ai Free desde diferentes herramientas y lenguajes de programación.
+This document contains examples for connecting to Oracle Database 26ai Free from different tools and programming languages.
 
-## Información de Conexión
+## Connection Information
 
 - **Host**: `localhost`
-- **Puerto**: `1521`
+- **Port**: `1521`
 - **CDB Service Name**: `FREE`
 - **PDB Service Name**: `FREEPDB1`
 - **SYS Password**: `OraclePassword123` (SYSDBA)
@@ -16,29 +16,29 @@ Este documento contiene ejemplos de conexión a Oracle Database 26ai Free desde 
 
 ## SQL*Plus
 
-### Desde dentro del contenedor
+### From inside the container
 
 ```bash
-# Conectar como SYSDBA
+# Connect as SYSDBA
 docker exec -it oracle-26ai-free sqlplus sys/OraclePassword123@FREE as sysdba
 
-# Conectar como SYSTEM (CDB)
+# Connect as SYSTEM (CDB)
 docker exec -it oracle-26ai-free sqlplus system/OraclePassword123@FREE
 
-# Conectar al PDB
+# Connect to the PDB
 docker exec -it oracle-26ai-free sqlplus pdbadmin/OraclePassword123@FREEPDB1
 ```
 
-### Desde fuera del contenedor
+### From outside the container
 
 ```bash
-# CDB como SYSDBA
+# CDB as SYSDBA
 sqlplus sys/OraclePassword123@//localhost:1521/FREE as sysdba
 
-# CDB como SYSTEM
+# CDB as SYSTEM
 sqlplus system/OraclePassword123@//localhost:1521/FREE
 
-# PDB como PDBADMIN
+# PDB as PDBADMIN
 sqlplus pdbadmin/OraclePassword123@//localhost:1521/FREEPDB1
 ```
 
@@ -46,7 +46,7 @@ sqlplus pdbadmin/OraclePassword123@//localhost:1521/FREEPDB1
 
 ## SQL Developer
 
-### Configuración de Conexión
+### Connection Configuration
 
 1. **Connection Name**: Oracle 26ai Free (CDB)
 2. **Username**: `system`
@@ -54,9 +54,9 @@ sqlplus pdbadmin/OraclePassword123@//localhost:1521/FREEPDB1
 4. **Connection Type**: Basic
 5. **Hostname**: `localhost`
 6. **Port**: `1521`
-7. **SID**: `FREE` (o Service Name: `FREE`)
+7. **SID**: `FREE` (or Service Name: `FREE`)
 
-### Para conectar al PDB
+### To connect to the PDB
 
 1. **Connection Name**: Oracle 26ai Free (PDB)
 2. **Username**: `pdbadmin`
@@ -70,15 +70,15 @@ sqlplus pdbadmin/OraclePassword123@//localhost:1521/FREEPDB1
 
 ## DBeaver
 
-### Configuración de Conexión
+### Connection Configuration
 
 1. **Database**: Oracle
 2. **Host**: `localhost`
 3. **Port**: `1521`
-4. **Database**: `FREE` (para CDB) o `FREEPDB1` (para PDB)
-5. **Username**: `system` o `pdbadmin`
+4. **Database**: `FREE` (for CDB) or `FREEPDB1` (for PDB)
+5. **Username**: `system` or `pdbadmin`
 6. **Password**: `OraclePassword123`
-7. **Connection Type**: SID (para CDB) o Service Name (para PDB)
+7. **Connection Type**: SID (for CDB) or Service Name (for PDB)
 
 ---
 
@@ -116,13 +116,13 @@ Connection conn = DriverManager.getConnection(url, user, password);
 
 ## Python (cx_Oracle)
 
-### Instalación
+### Installation
 
 ```bash
 pip install cx_Oracle
 ```
 
-### Código de Conexión
+### Connection Code
 
 ```python
 import cx_Oracle
@@ -135,7 +135,7 @@ connection = cx_Oracle.connect(user='system', password='OraclePassword123', dsn=
 dsn = cx_Oracle.makedsn('localhost', 1521, service_name='FREEPDB1')
 connection = cx_Oracle.connect(user='pdbadmin', password='OraclePassword123', dsn=dsn)
 
-# Ejecutar query
+# Execute query
 cursor = connection.cursor()
 cursor.execute("SELECT * FROM dual")
 for row in cursor:
@@ -149,18 +149,18 @@ connection.close()
 
 ## Python (python-oracledb)
 
-### Instalación (Recomendado - No requiere Oracle Client)
+### Installation (Recommended - Does not require Oracle Client)
 
 ```bash
 pip install oracledb
 ```
 
-### Código de Conexión
+### Connection Code
 
 ```python
 import oracledb
 
-# Modo Thin (no requiere Oracle Client)
+# Thin mode (does not require Oracle Client)
 connection = oracledb.connect(
     user='system',
     password='OraclePassword123',
@@ -178,7 +178,7 @@ connection = oracledb.connect(
     service_name='FREEPDB1'
 )
 
-# Ejecutar query
+# Execute query
 cursor = connection.cursor()
 cursor.execute("SELECT * FROM dual")
 for row in cursor:
@@ -192,13 +192,13 @@ connection.close()
 
 ## Node.js (node-oracledb)
 
-### Instalación
+### Installation
 
 ```bash
 npm install oracledb
 ```
 
-### Código de Conexión
+### Connection Code
 
 ```javascript
 const oracledb = require('oracledb');
@@ -241,7 +241,7 @@ connect();
 dotnet add package Oracle.ManagedDataAccess.Core
 ```
 
-### Código de Conexión (C#)
+### Connection Code (C#)
 
 ```csharp
 using Oracle.ManagedDataAccess.Client;
@@ -272,7 +272,7 @@ using (OracleConnection connection = new OracleConnection(connectionString))
 
 ## PHP (PDO)
 
-### Código de Conexión
+### Connection Code
 
 ```php
 <?php
@@ -304,13 +304,13 @@ try {
 
 ## Go (go-ora)
 
-### Instalación
+### Installation
 
 ```bash
 go get github.com/sijms/go-ora/v2
 ```
 
-### Código de Conexión
+### Connection Code
 
 ```go
 package main
@@ -378,34 +378,34 @@ spring:
 
 ---
 
-## Verificar Conexión
+## Verify Connection
 
-### Desde PowerShell
+### From PowerShell
 
 ```powershell
-# Test si el puerto está abierto
+# Test if the port is open
 Test-NetConnection -ComputerName localhost -Port 1521
 
-# Ver logs del contenedor
+# View container logs
 docker logs oracle-26ai-free
 
-# Verificar estado del contenedor
+# Verify container status
 docker ps | Select-String oracle
 ```
 
-### Desde SQL*Plus (query básico)
+### From SQL*Plus (basic query)
 
 ```sql
--- Verificar versión
+-- Verify version
 SELECT * FROM v$version;
 
--- Verificar nombre de la base de datos
+-- Verify database name
 SELECT name, open_mode FROM v$database;
 
--- Verificar PDBs
+-- Verify PDBs
 SELECT name, open_mode FROM v$pdbs;
 
--- Verificar usuarios
+-- Verify users
 SELECT username, account_status FROM dba_users WHERE username IN ('SYS', 'SYSTEM', 'PDBADMIN');
 ```
 
@@ -415,26 +415,26 @@ SELECT username, account_status FROM dba_users WHERE username IN ('SYS', 'SYSTEM
 
 ### Error: ORA-12541: TNS:no listener
 
-- Verifica que el contenedor esté corriendo: `docker ps`
-- Verifica que el puerto 1521 esté mapeado: `docker port oracle-26ai-free`
-- Espera a que el estado sea `healthy`: `docker ps`
+- Verify the container is running: `docker ps`
+- Verify port 1521 is mapped: `docker port oracle-26ai-free`
+- Wait until the status is `healthy`: `docker ps`
 
 ### Error: ORA-01017: invalid username/password
 
-- Verifica la contraseña en `docker-compose.yml`
-- Cambia la contraseña: `docker exec oracle-26ai-free ./setPassword.sh NewPassword`
+- Verify the password in `docker-compose.yml`
+- Change the password: `docker exec oracle-26ai-free ./setPassword.sh NewPassword`
 
 ### Error: ORA-12514: TNS:listener does not currently know of service
 
-- Usa el service name correcto: `FREE` para CDB, `FREEPDB1` para PDB
-- Verifica los servicios disponibles:
+- Use the correct service name: `FREE` for CDB, `FREEPDB1` for PDB
+- Verify available services:
   ```bash
   docker exec oracle-26ai-free lsnrctl status
   ```
 
 ---
 
-## Recursos Adicionales
+## Additional Resources
 
 - [Oracle Database Free Documentation](https://www.oracle.com/database/free/get-started/)
 - [Oracle JDBC Documentation](https://docs.oracle.com/en/database/oracle/oracle-database/23/jjdbc/)

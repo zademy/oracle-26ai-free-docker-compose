@@ -2,132 +2,132 @@
 :toc:
 :toc-placement!:
 
-¡Gracias por tu interés en contribuir a este proyecto! 🎉
+Thank you for your interest in contributing to this project!
 
 toc::[]
 
-== 🌟 Formas de Contribuir
+== Ways to Contribute
 
-Hay muchas maneras de contribuir a este proyecto:
+There are many ways to contribute to this project:
 
-=== 📝 Reportar Issues
+=== Reporting Issues
 
-Si encuentras un problema o tienes una sugerencia:
+If you find a problem or have a suggestion:
 
-. Verifica que no exista un issue similar
-. Crea un nuevo issue describiendo claramente:
-   * El problema o sugerencia
-   * Pasos para reproducirlo (si es un bug)
-   * Resultado esperado vs resultado actual
-   * Versiones de software (Docker, Oracle, etc.)
+. Verify that a similar issue does not already exist
+. Create a new issue clearly describing:
+   * The problem or suggestion
+   * Steps to reproduce it (if it is a bug)
+   * Expected result vs. actual result
+   * Software versions (Docker, Oracle, etc.)
 
-=== 💡 Sugerir Mejoras
+=== Suggesting Improvements
 
-¿Tienes ideas para mejorar el proyecto?
+Do you have ideas to improve the project?
 
-* Nuevos ejemplos de conexión para otros lenguajes
-* Mejoras en los scripts de gestión
-* Optimizaciones en la configuración Docker
-* Documentación adicional
+* New connection examples for other languages
+* Improvements to the management scripts
+* Optimizations in the Docker configuration
+* Additional documentation
 
-=== 🔧 Contribuir con Código
+=== Contributing Code
 
-==== Áreas donde puedes contribuir:
+==== Areas where you can contribute:
 
-* *Scripts de inicialización:* Nuevos scripts útiles en `scripts/setup/` o `scripts/startup/`
-* *Ejemplos de conexión:* Agregar ejemplos para más lenguajes/frameworks
-* *Documentación:* Mejorar o traducir la documentación existente
-* *Scripts de utilidad:* Nuevas herramientas en PowerShell/Bash
-* *Configuraciones:* Variantes de docker-compose para casos de uso específicos
+* *Initialization scripts:* New useful scripts in `scripts/setup/` or `scripts/startup/`
+* *Connection examples:* Add examples for more languages/frameworks
+* *Documentation:* Improve or translate the existing documentation
+* *Utility scripts:* New tools in PowerShell/Bash
+* *Configurations:* docker-compose variants for specific use cases
 
-== 🚀 Proceso de Contribución
+== Contribution Process
 
-=== 1. Fork y Clone
+=== 1. Fork and Clone
 
 [source,bash]
 ----
-# Fork el repositorio en GitHub
-# Luego clona tu fork
+# Fork the repository on GitHub
+# Then clone your fork
 git clone https://github.com/TU_USUARIO/oracle-26.git
 cd oracle-26
 ----
 
-=== 2. Crear una Rama
+=== 2. Create a Branch
 
 [source,bash]
 ----
-# Crea una rama descriptiva
+# Create a descriptive branch
 git checkout -b feature/nombre-de-tu-feature
 
-# O para correcciones de bugs
+# Or for bug fixes
 git checkout -b fix/descripcion-del-bug
 ----
 
-=== 3. Realizar Cambios
+=== 3. Make Changes
 
-* Sigue las convenciones de código existentes
-* Documenta tus cambios
-* Prueba que todo funciona correctamente
+* Follow the existing code conventions
+* Document your changes
+* Test that everything works correctly
 
 === 4. Commit
 
-Usa mensajes de commit descriptivos siguiendo https://www.conventionalcommits.org/[Conventional Commits]:
+Use descriptive commit messages following https://www.conventionalcommits.org/[Conventional Commits]:
 
 [source,bash]
 ----
-# Ejemplos de buenos mensajes
+# Examples of good messages
 git commit -m "feat: Agregar ejemplo de conexión para Ruby"
 git commit -m "docs: Mejorar documentación de backups"
 git commit -m "fix: Corregir script de startup en Windows"
 ----
 
-==== Convenciones de Commit
+==== Commit Conventions
 
 [cols="1,3"]
 |===
-| Tipo | Descripción
+| Type | Description
 
 | `feat:`
-| Nueva funcionalidad
+| New functionality
 
 | `fix:`
-| Corrección de bugs
+| Bug fixes
 
 | `docs:`
-| Cambios en documentación
+| Documentation changes
 
 | `style:`
-| Formato, punto y coma faltantes, etc.
+| Formatting, missing semicolons, etc.
 
 | `refactor:`
-| Refactorización de código
+| Code refactoring
 
 | `test:`
-| Agregar tests
+| Adding tests
 
 | `chore:`
-| Mantenimiento general
+| General maintenance
 |===
 
-=== 5. Push y Pull Request
+=== 5. Push and Pull Request
 
 [source,bash]
 ----
-# Push a tu fork
+# Push to your fork
 git push origin feature/nombre-de-tu-feature
 
-# Crea un Pull Request en GitHub
+# Create a Pull Request on GitHub
 ----
 
-== 📋 Guías de Estilo
+== Style Guides
 
-=== Scripts SQL
+=== SQL Scripts
 
 [source,sql]
 ----
--- Usar comentarios descriptivos
--- Usar mayúsculas para palabras clave SQL
--- Indentar apropiadamente
+-- Use descriptive comments
+-- Use uppercase for SQL keywords
+-- Indent appropriately
 
 ALTER SESSION SET CONTAINER = FREEPDB1;
 
@@ -138,13 +138,13 @@ CREATE TABLE mi_tabla (
 );
 ----
 
-=== Scripts PowerShell
+=== PowerShell Scripts
 
 [source,powershell]
 ----
-# Usar PascalCase para funciones
-# Usar $CamelCase para variables
-# Incluir comentarios descriptivos
+# Use PascalCase for functions
+# Use $CamelCase for variables
+# Include descriptive comments
 
 function Start-MyFunction {
     param(
@@ -155,151 +155,150 @@ function Start-MyFunction {
 }
 ----
 
-=== Documentación Markdown/AsciiDoc
+=== Markdown/AsciiDoc Documentation
 
-* Usar encabezados jerárquicos apropiados
-* Incluir ejemplos de código con syntax highlighting
-* Agregar emojis para mejor legibilidad (opcional)
-* Verificar links y referencias
+* Use appropriate hierarchical headings
+* Include code examples with syntax highlighting
+* Verify links and references
 
 === Docker Compose
 
 [source,yaml]
 ----
-# Usar indentación de 2 espacios
-# Comentar secciones importantes
-# Mantener orden lógico de servicios
+# Use 2-space indentation
+# Comment important sections
+# Keep a logical order of services
 
 services:
   oracle-db:
-    # Comentario descriptivo
+    # Descriptive comment
     image: container-registry.oracle.com/database/free:latest
     container_name: oracle-26ai-free
 ----
 
-== ✅ Checklist antes de Submit
+== Checklist before Submitting
 
-Antes de enviar tu Pull Request, verifica:
+Before sending your Pull Request, verify:
 
-* [ ] El código funciona correctamente
-* [ ] Has probado los cambios localmente
-* [ ] La documentación está actualizada
-* [ ] Los commits tienen mensajes descriptivos
-* [ ] No hay conflictos con la rama principal
-* [ ] Has seguido las convenciones de código
-* [ ] Los archivos nuevos tienen la estructura apropiada
+* [ ] The code works correctly
+* [ ] You have tested the changes locally
+* [ ] The documentation is up to date
+* [ ] Commits have descriptive messages
+* [ ] There are no conflicts with the main branch
+* [ ] You have followed the code conventions
+* [ ] New files have the appropriate structure
 
-== 🧪 Testing
+== Testing
 
-Si agregas nuevas funcionalidades:
+If you add new functionality:
 
-=== Scripts SQL
-Prueba en un contenedor limpio:
+=== SQL Scripts
+Test in a clean container:
 
 [source,powershell]
 ----
 docker-compose down
-docker volume rm oracle-26_oracle-data
+docker volume rm oracle-26ai-free_oracle-data
 docker-compose up -d
 ----
 
-=== Scripts PowerShell
-Prueba en PowerShell 5.1+ y PowerShell 7+
+=== PowerShell Scripts
+Test in PowerShell 5.1+ and PowerShell 7+
 
-=== Documentación
-Verifica que los links funcionen
+=== Documentation
+Verify that links work
 
-== 📚 Ejemplos de Contribuciones
+== Examples of Contributions
 
-=== Agregar Ejemplo de Conexión
+=== Add a Connection Example
 
-. Edita `docs/CONNECTION_EXAMPLES.md`
-. Agrega una nueva sección con el lenguaje/framework
-. Incluye ejemplo de código funcional
-. Documenta dependencias necesarias
-. Prueba el ejemplo
+. Edit `docs/CONNECTION_EXAMPLES.md`
+. Add a new section with the language/framework
+. Include a working code example
+. Document the required dependencies
+. Test the example
 
-=== Crear Script de Setup
+=== Create a Setup Script
 
 [source,sql]
 ----
 -- scripts/setup/05_mi_script.sql
--- Descripción: Breve descripción de lo que hace
+-- Description: Brief description of what it does
 
 ALTER SESSION SET CONTAINER = FREEPDB1;
 
--- Tu código SQL aquí
--- Incluye manejo de errores apropiado
+-- Your SQL code here
+-- Include appropriate error handling
 ----
 
-=== Mejorar Documentación
+=== Improve Documentation
 
-. Identifica área a mejorar
-. Edita el archivo Markdown/AsciiDoc correspondiente
-. Verifica formato y links
-. Considera agregar ejemplos visuales
+. Identify the area to improve
+. Edit the corresponding Markdown/AsciiDoc file
+. Verify formatting and links
+. Consider adding visual examples
 
-== 💬 Comunicación
+== Communication
 
-* *Issues:* Para reportar bugs o sugerir features
-* *Pull Requests:* Para contribuciones de código
-* *Discussions:* Para preguntas generales (si está habilitado)
+* *Issues:* To report bugs or suggest features
+* *Pull Requests:* For code contributions
+* *Discussions:* For general questions (if enabled)
 
-== 🎯 Prioridades Actuales
+== Current Priorities
 
-Áreas donde especialmente necesitamos ayuda:
+Areas where we especially need help:
 
-=== Ejemplos de conexión para lenguajes adicionales
+=== Connection examples for additional languages
 
 * Ruby (ActiveRecord)
 * Rust
 * Kotlin
 * Scala
 
-=== Scripts de utilidad
+=== Utility scripts
 
-* Script de migración de datos
-* Script de performance tuning
-* Script de análisis de espacio
+* Data migration script
+* Performance tuning script
+* Space analysis script
 
-=== Documentación
+=== Documentation
 
-* Traducción a otros idiomas
-* Guías de troubleshooting
-* Mejores prácticas de seguridad
+* Translation to other languages
+* Troubleshooting guides
+* Security best practices
 
-=== Configuraciones alternativas
+=== Alternative configurations
 
-* Setup para Kubernetes
-* Setup para CI/CD pipelines
-* Setup para desarrollo local vs producción
+* Setup for Kubernetes
+* Setup for CI/CD pipelines
+* Setup for local development vs. production
 
-== ❓ Preguntas Frecuentes
+== Frequently Asked Questions
 
-=== ¿Necesito saber Oracle Database para contribuir?
+=== Do I need to know Oracle Database to contribute?
 
-No necesariamente. Puedes contribuir con:
+Not necessarily. You can contribute with:
 
-* Documentación
-* Scripts de gestión
-* Ejemplos de conexión (si conoces el lenguaje)
-* Mejoras en Docker Compose
+* Documentation
+* Management scripts
+* Connection examples (if you know the language)
+* Improvements to Docker Compose
 
-=== ¿Puedo contribuir si soy principiante?
+=== Can I contribute if I am a beginner?
 
-¡Absolutamente! Las contribuciones de principiantes son bienvenidas. Busca issues etiquetados como "good first issue".
+Absolutely! Beginner contributions are welcome. Look for issues labeled as "good first issue".
 
-=== ¿Cuánto tiempo toma revisar un PR?
+=== How long does it take to review a PR?
 
-Intentamos revisar Pull Requests dentro de 1-3 días.
+We try to review Pull Requests within 1-3 days.
 
-== 🙏 Reconocimientos
+== Acknowledgements
 
-Todos los contribuidores serán reconocidos en el proyecto. ¡Tu ayuda es valiosa!
+All contributors will be recognized in the project. Your help is valuable!
 
 '''
 
-== 📖 Recursos Útiles
+== Useful Resources
 
 * https://www.markdownguide.org/[Markdown Guide]
 * https://docs.asciidoctor.org/[AsciiDoc Documentation]
@@ -310,6 +309,6 @@ Todos los contribuidores serán reconocidos en el proyecto. ¡Tu ayuda es valios
 
 '''
 
-*¡Gracias por contribuir!* 🎉
+*Thank you for contributing!*
 
-NOTE: Este proyecto sigue el link:CODE_OF_CONDUCT.md[Código de Conducta de Contributor Covenant]. Al participar, se espera que cumplas con este código.
+NOTE: This project follows the link:CODE_OF_CONDUCT.md[Contributor Covenant Code of Conduct]. By participating, you are expected to uphold this code.

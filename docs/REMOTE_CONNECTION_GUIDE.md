@@ -1,48 +1,48 @@
-# 🔥 Conexión Remota desde Otro Equipo - Guía Rápida
+# Remote Connection from Another Machine - Quick Guide
 
-## ⚠️ Problema
+## Problem
 ```
 ORA-12541: Cannot connect. No listener at host 192.168.50.90 port 1521
 ```
 
-No puedes conectarte desde otro equipo en la red.
+You cannot connect from another machine on the network.
 
 ---
 
-## ✅ Solución en 3 Pasos
+## Solution in 3 Steps
 
-### Paso 1: Verificar que el Contenedor está Corriendo
+### Step 1: Verify the Container is Running
 
 ```powershell
 docker ps
 ```
 
-**Debe mostrar:** `oracle-26ai-free` con estado `(healthy)`
+**Should show:** `oracle-26ai-free` with status `(healthy)`
 
 ---
 
-### Paso 2: Configurar Firewall de Windows
+### Step 2: Configure Windows Firewall
 
-**⚠️ IMPORTANTE: Ejecutar PowerShell como Administrador**
+**IMPORTANT: Run PowerShell as Administrator**
 
 ```powershell
-# Navegar a la carpeta del proyecto
-cd C:\Users\Deep\Documents\workspace\oracle-26
+# Navigate to the project folder
+cd C:\Users\Deep\Documents\workspace\oracle-26ai-free
 
-# Ejecutar script de configuración
+# Run the configuration script
 .\configure-firewall.ps1
 ```
 
-El script hará:
-- ✅ Crear regla de firewall automáticamente
-- ✅ Verificar la configuración
-- ✅ Mostrar tus direcciones IP
-- ✅ Probar la conectividad local
+The script will:
+- Create the firewall rule automatically
+- Verify the configuration
+- Show your IP addresses
+- Test local connectivity
 
-**Resultado esperado:**
+**Expected result:**
 ```
-✓ Firewall rule created successfully!
-✓ Local connection successful (localhost:1521)
+- Firewall rule created successfully!
+- Local connection successful (localhost:1521)
 
 Local IP Addresses:
   Ethernet: 192.168.50.90
@@ -50,24 +50,24 @@ Local IP Addresses:
 
 ---
 
-### Paso 3: Conectar desde el Otro Equipo
+### Step 3: Connect from the Other Machine
 
-#### Opción A: SQL*Plus
+#### Option A: SQL*Plus
 
 ```bash
 sqlplus devuser/DevPassword123@//192.168.50.90:1521/FREEPDB1
 ```
 
-#### Opción B: SQL Developer
+#### Option B: SQL Developer
 
 1. **Connection Name:** Oracle Remote
 2. **Username:** `devuser`
 3. **Password:** `DevPassword123`
-4. **Hostname:** `192.168.50.90` (tu IP del servidor)
+4. **Hostname:** `192.168.50.90` (your server IP)
 5. **Port:** `1521`
 6. **Service name:** `FREEPDB1`
 
-#### Opción C: JDBC (Java)
+#### Option C: JDBC (Java)
 
 ```java
 String url = "jdbc:oracle:thin:@//192.168.50.90:1521/FREEPDB1";
@@ -77,7 +77,7 @@ String password = "DevPassword123";
 Connection conn = DriverManager.getConnection(url, user, password);
 ```
 
-#### Opción D: Python
+#### Option D: Python
 
 ```python
 import oracledb
@@ -93,100 +93,100 @@ connection = oracledb.connect(
 
 ---
 
-## 🔍 Verificación y Troubleshooting
+## Verification and Troubleshooting
 
-### Verificar Firewall (en el servidor)
+### Verify Firewall (on the server)
 
 ```powershell
-# Ver regla de firewall
+# View firewall rule
 Get-NetFirewallRule -DisplayName "Oracle Database 1521"
 
-# Ver detalles del puerto
+# View port details
 Get-NetFirewallRule -DisplayName "Oracle Database 1521" | Get-NetFirewallPortFilter
 ```
 
-**Debe mostrar:**
+**Should show:**
 - Protocol: TCP
 - LocalPort: 1521
 - Enabled: True
 
-### Probar Conectividad (desde el otro equipo)
+### Test Connectivity (from the other machine)
 
 ```powershell
-# Test de puerto
+# Port test
 Test-NetConnection -ComputerName 192.168.50.90 -Port 1521
 ```
 
-**Debe mostrar:**
+**Should show:**
 ```
 TcpTestSucceeded : True
 ```
 
-### Si aún no funciona:
+### If it still does not work:
 
-1. **Verificar que no hay otro firewall:**
-   - Antivirus con firewall propio
-   - Firewall de red corporativa
-   - VPN activa
+1. **Verify there is no other firewall:**
+   - Antivirus with its own firewall
+   - Corporate network firewall
+   - Active VPN
 
-2. **Verificar que las IPs son correctas:**
+2. **Verify the IPs are correct:**
    ```powershell
-   # En el servidor
+   # On the server
    ipconfig
    
-   # En el cliente
+   # On the client
    ping 192.168.50.90
    ```
 
-3. **Verificar listener:**
+3. **Verify listener:**
    ```powershell
    docker exec oracle-26ai-free lsnrctl status
    ```
    
-   Debe mostrar: `(HOST=0.0.0.0)(PORT=1521)`
+   Should show: `(HOST=0.0.0.0)(PORT=1521)`
 
-4. **Ver logs detallados:**
+4. **View detailed logs:**
    ```powershell
    docker logs oracle-26ai-free | Select-String "Listener"
    ```
 
 ---
 
-## 📋 Checklist de Diagnóstico
+## Diagnostic Checklist
 
-- [ ] Contenedor está corriendo (`docker ps`)
-- [ ] Estado es `healthy`
-- [ ] Listener escucha en 0.0.0.0 (`lsnrctl status`)
-- [ ] Puerto 1521 expuesto (`docker port oracle-26ai-free`)
-- [ ] Regla de firewall creada (`Get-NetFirewallRule`)
-- [ ] Conexión local funciona (`Test-NetConnection localhost -Port 1521`)
-- [ ] Conexión por IP funciona (`Test-NetConnection <IP> -Port 1521`)
-- [ ] IP del servidor es correcta (`ipconfig`)
-- [ ] Cliente puede hacer ping al servidor (`ping <IP>`)
+- [ ] Container is running (`docker ps`)
+- [ ] Status is `healthy`
+- [ ] Listener is listening on 0.0.0.0 (`lsnrctl status`)
+- [ ] Port 1521 is exposed (`docker port oracle-26ai-free`)
+- [ ] Firewall rule is created (`Get-NetFirewallRule`)
+- [ ] Local connection works (`Test-NetConnection localhost -Port 1521`)
+- [ ] IP connection works (`Test-NetConnection <IP> -Port 1521`)
+- [ ] Server IP is correct (`ipconfig`)
+- [ ] Client can ping the server (`ping <IP>`)
 
 ---
 
-## 🎯 Usuarios Disponibles para Conexión Remota
+## Available Users for Remote Connection
 
-### Usuario de Desarrollo (RECOMENDADO)
+### Development User (RECOMMENDED)
 ```
-Usuario: devuser
+Username: devuser
 Password: DevPassword123
 Service: FREEPDB1
 String: devuser/DevPassword123@//192.168.50.90:1521/FREEPDB1
 ```
 
-### Usuario SYSTEM
+### SYSTEM User
 ```
-Usuario: system
+Username: system
 Password: OraclePassword123
 Service: FREE
 String: system/OraclePassword123@//192.168.50.90:1521/FREE
 ```
 
-### Usuario PDBADMIN
+### PDBADMIN User
 ```
-Usuario: pdbadmin
+Username: pdbadmin
 Password: OraclePassword123
 Service: FREEPDB1
 String: pdbadmin/OraclePassword123@//192.168.50.90:1521/FREEPDB1
@@ -194,49 +194,49 @@ String: pdbadmin/OraclePassword123@//192.168.50.90:1521/FREEPDB1
 
 ---
 
-## 🔐 Seguridad
+## Security
 
-**⚠️ Para producción:**
+**For production:**
 
-1. **Cambiar todas las contraseñas**
-2. **Configurar firewall con reglas más restrictivas:**
+1. **Change all passwords**
+2. **Configure firewall with more restrictive rules:**
    ```powershell
-   # Permitir solo desde IPs específicas
+   # Allow only from specific IPs
    New-NetFirewallRule -DisplayName "Oracle Database 1521" `
        -Direction Inbound `
        -Protocol TCP `
        -LocalPort 1521 `
        -Action Allow `
-       -RemoteAddress 192.168.50.0/24  # Solo tu red
+       -RemoteAddress 192.168.50.0/24  # Only your network
    ```
 
-3. **Usar SSL/TLS para conexiones**
-4. **Considerar usar VPN**
+3. **Use SSL/TLS for connections**
+4. **Consider using VPN**
 
 ---
 
-## 📚 Documentación Completa
+## Full Documentation
 
-- [LISTENER_TROUBLESHOOTING.md](LISTENER_TROUBLESHOOTING.md) - Troubleshooting completo
-- [CONNECTION_EXAMPLES.md](CONNECTION_EXAMPLES.md) - Más ejemplos de conexión
-- [DEVUSER_GUIDE.md](DEVUSER_GUIDE.md) - Guía del usuario de desarrollo
+- [LISTENER_TROUBLESHOOTING.md](LISTENER_TROUBLESHOOTING.md) - Complete troubleshooting
+- [CONNECTION_EXAMPLES.md](CONNECTION_EXAMPLES.md) - More connection examples
+- [DEVUSER_GUIDE.md](DEVUSER_GUIDE.md) - Development user guide
 
 ---
 
-## 💡 Tips
+## Tips
 
-### Obtener tu IP rápidamente:
+### Get your IP quickly:
 ```powershell
 (Get-NetIPAddress -AddressFamily IPv4 | Where-Object {$_.InterfaceAlias -notlike "*Loopback*"}).IPAddress
 ```
 
-### Test rápido desde el cliente:
+### Quick test from the client:
 ```powershell
 telnet 192.168.50.90 1521
 ```
 
-Si ves una pantalla en blanco o caracteres raros, ¡el puerto está abierto! ✅
+If you see a blank screen or strange characters, the port is open.
 
 ---
 
-**¿Necesitas ayuda?** Consulta [LISTENER_TROUBLESHOOTING.md](LISTENER_TROUBLESHOOTING.md) para diagnóstico detallado.
+**Need help?** See [LISTENER_TROUBLESHOOTING.md](LISTENER_TROUBLESHOOTING.md) for detailed diagnosis.

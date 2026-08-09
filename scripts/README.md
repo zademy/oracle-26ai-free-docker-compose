@@ -1,51 +1,51 @@
-# Scripts de Inicialización y Startup
+# Initialization and Startup Scripts
 
-Esta carpeta contiene scripts personalizados que se ejecutan automáticamente en diferentes momentos del ciclo de vida de la base de datos Oracle.
+This folder contains custom scripts that run automatically at different points in the Oracle database lifecycle.
 
-## 📁 Estructura
+## Structure
 
 ```
 scripts/
-├── setup/      # Scripts ejecutados UNA VEZ después de crear la base de datos
-└── startup/    # Scripts ejecutados CADA VEZ que inicia el contenedor
+├── setup/      # Scripts run ONCE after the database is created
+└── startup/    # Scripts run EVERY TIME the container starts
 ```
 
-## 🔧 Scripts de Setup
+## Setup Scripts
 
-Los scripts en la carpeta [`setup/`](setup/) se ejecutan **una sola vez** después de que la base de datos se crea por primera vez.
+Scripts in the [`setup/`](setup/) folder run **only once** after the database is created for the first time.
 
-### Scripts Incluidos
+### Included Scripts
 
 #### [01_create_tablespaces.sql](setup/01_create_tablespaces.sql)
-Crea tablespaces personalizados para la aplicación:
-- `APP_DATA` - Para datos de la aplicación
-- `APP_INDEXES` - Para índices
+Creates custom tablespaces for the application:
+- `APP_DATA` - For application data
+- `APP_INDEXES` - For indexes
 
-#### [02_create_dev_user.sql](setup/02_create_dev_user.sql) ⭐ PRINCIPAL
-Crea un usuario de desarrollo completo con:
-- **Usuario:** `devuser`
+#### [02_create_dev_user.sql](setup/02_create_dev_user.sql) - MAIN
+Creates a complete development user with:
+- **User:** `devuser`
 - **Password:** `DevPassword123`
-- **Permisos:** Acceso COMPLETO a todo (ideal para desarrollo)
-- **Schema de prueba pre-configurado:**
-  - Tablas: DEPARTMENTS, EMPLOYEES, PROJECTS, EMPLOYEE_PROJECTS
-  - Vistas: V_EMPLOYEE_DETAILS, V_PROJECT_ASSIGNMENTS
-  - Procedimientos: ADD_EMPLOYEE, GET_EMPLOYEE_COUNT
-  - Triggers: Actualización automática de timestamps
-  - Datos de ejemplo: 4 departamentos, 4 empleados, 3 proyectos
-  - Secuencias e índices para performance
+- **Permissions:** FULL access to everything (ideal for development)
+- **Pre-configured test schema:**
+  - Tables: DEPARTMENTS, EMPLOYEES, PROJECTS, EMPLOYEE_PROJECTS
+  - Views: V_EMPLOYEE_DETAILS, V_PROJECT_ASSIGNMENTS
+  - Procedures: ADD_EMPLOYEE, GET_EMPLOYEE_COUNT
+  - Triggers: Automatic timestamp updates
+  - Sample data: 4 departments, 4 employees, 3 projects
+  - Sequences and indexes for performance
 
-**✅ Perfecto para:** Desarrollo, testing, demos, aprendizaje
-**⚠️ No usar en producción:** Tiene permisos muy amplios
+**Perfect for:** Development, testing, demos, learning
+**Do not use in production:** It has very broad permissions
 
-### Uso
+### Usage
 
-Los scripts se ejecutan en orden alfabético. Para agregar tus propios scripts:
+Scripts run in alphabetical order. To add your own scripts:
 
-1. Crea un archivo `.sql` o `.sh` en la carpeta `setup/`
-2. Usa nombres con prefijo numérico para controlar el orden (ej: `03_mi_script.sql`)
-3. El script se ejecutará automáticamente la próxima vez que se cree la base de datos
+1. Create a `.sql` or `.sh` file in the `setup/` folder
+2. Use names with a numeric prefix to control order (e.g. `03_my_script.sql`)
+3. The script will run automatically the next time the database is created
 
-**Ejemplo:**
+**Example:**
 
 ```sql
 -- scripts/setup/03_create_my_schema.sql
@@ -59,44 +59,44 @@ CREATE TABLE devuser.my_table (
 
 ---
 
-## 🚀 Scripts de Startup
+## Startup Scripts
 
-Los scripts en la carpeta [`startup/`](startup/) se ejecutan **cada vez** que el contenedor inicia.
+Scripts in the [`startup/`](startup/) folder run **every time** the container starts.
 
-### Scripts Incluidos
+### Included Scripts
 
-#### [00_configure_listener.sh](startup/00_configure_listener.sh) ⭐ IMPORTANTE
-Configura el Oracle Listener para aceptar conexiones remotas:
-- Inicia el listener si no está corriendo
-- Configura `listener.ora` para escuchar en 0.0.0.0:1521
-- Configura `tnsnames.ora` para FREE y FREEPDB1
-- Habilita conexiones desde fuera del contenedor
-- Recarga el listener con la nueva configuración
+#### [00_configure_listener.sh](startup/00_configure_listener.sh) - IMPORTANT
+Configures the Oracle Listener to accept remote connections:
+- Starts the listener if it is not running
+- Configures `listener.ora` to listen on 0.0.0.0:1521
+- Configures `tnsnames.ora` for FREE and FREEPDB1
+- Enables connections from outside the container
+- Reloads the listener with the new configuration
 
-**⚠️ Sin este script, no podrás conectarte desde fuera del contenedor**
+**Without this script, you will not be able to connect from outside the container**
 
 #### [01_startup_checks.sql](startup/01_startup_checks.sql)
-Realiza verificaciones de salud al iniciar:
-- Información de la base de datos
-- Estado de la instancia
-- Estado de los PDBs
-- Uso de tablespaces
+Performs health checks on startup:
+- Database information
+- Instance status
+- PDB status
+- Tablespace usage
 
-### Uso
+### Usage
 
-Ideal para:
-- Verificaciones de salud
-- Inicialización de tablas temporales
-- Limpieza de datos antiguos
-- Configuración de parámetros de sesión
+Ideal for:
+- Health checks
+- Temporary table initialization
+- Cleaning up old data
+- Session parameter configuration
 
-**Ejemplo:**
+**Example:**
 
 ```sql
 -- scripts/startup/02_cleanup_temp_data.sql
 ALTER SESSION SET CONTAINER = FREEPDB1;
 
--- Limpiar datos temporales más antiguos que 7 días
+-- Clean up temporary data older than 7 days
 DELETE FROM devuser.temp_logs 
 WHERE created_date < SYSDATE - 7;
 
@@ -105,58 +105,58 @@ COMMIT;
 
 ---
 
-## 📝 Tipos de Scripts Soportados
+## Supported Script Types
 
-### Scripts SQL (`.sql`)
+### SQL Scripts (`.sql`)
 ```sql
--- Conectarse al PDB
+-- Connect to the PDB
 ALTER SESSION SET CONTAINER = FREEPDB1;
 
--- Tu código SQL aquí
+-- Your SQL code here
 CREATE TABLE...
 INSERT INTO...
 ```
 
-### Scripts Shell (`.sh`)
+### Shell Scripts (`.sh`)
 ```bash
 #!/bin/bash
-# Tu código shell aquí
+# Your shell code here
 sqlplus / as sysdba << EOF
-  -- Comandos SQL
+  -- SQL commands
   SELECT * FROM dual;
 EOF
 ```
 
-⚠️ **Importante:** Los scripts shell deben tener permisos de ejecución
+**Important:** Shell scripts must have execute permissions
 
 ---
 
-## 🔄 Activar los Scripts en Docker Compose
+## Enable Scripts in Docker Compose
 
-Para que los scripts se ejecuten, debes descomentar las líneas correspondientes en `docker-compose.yml`:
+The scripts are mounted read-only in `docker-compose.yml`:
 
 ```yaml
 volumes:
   - oracle-data:/opt/oracle/oradata
-  
-  # Descomentar estas líneas:
-  - ./scripts/setup:/opt/oracle/scripts/setup
-  - ./scripts/startup:/opt/oracle/scripts/startup
+
+  # Script mounts (enabled by default):
+  - ./scripts/setup:/opt/oracle/scripts/setup:ro
+  - ./scripts/startup:/opt/oracle/scripts/startup:ro
 ```
 
 ---
 
-## 💡 Mejores Prácticas
+## Best Practices
 
-1. **Nomenclatura:** Usa prefijos numéricos para controlar el orden de ejecución
+1. **Naming:** Use numeric prefixes to control execution order
    - `01_first.sql`, `02_second.sql`, etc.
 
-2. **Idempotencia (Setup):** Los scripts de setup deben ser idempotentes
+2. **Idempotency (Setup):** Setup scripts should be idempotent
    ```sql
-   -- Mal
+   -- Bad
    CREATE TABLE my_table ...;
    
-   -- Bien
+   -- Good
    BEGIN
        EXECUTE IMMEDIATE 'CREATE TABLE my_table ...';
    EXCEPTION
@@ -168,44 +168,44 @@ volumes:
    /
    ```
 
-3. **Manejo de Errores:** Incluye manejo de errores apropiado
+3. **Error Handling:** Include appropriate error handling
    ```sql
    WHENEVER SQLERROR EXIT SQL.SQLCODE
    ```
 
-4. **Logs:** Incluye mensajes informativos
+4. **Logs:** Include informative messages
    ```sql
    SET SERVEROUTPUT ON
    BEGIN
-       DBMS_OUTPUT.PUT_LINE('Iniciando script 01_create_tablespaces.sql');
+       DBMS_OUTPUT.PUT_LINE('Starting script 01_create_tablespaces.sql');
    END;
    /
    ```
 
-5. **Container Context:** Siempre especifica el PDB si es necesario
+5. **Container Context:** Always specify the PDB when needed
    ```sql
    ALTER SESSION SET CONTAINER = FREEPDB1;
    ```
 
 ---
 
-## 🧪 Probar tus Scripts
+## Test Your Scripts
 
-Antes de agregar scripts al contenedor, pruébalos manualmente:
+Before adding scripts to the container, test them manually:
 
 ```powershell
-# Copiar script al contenedor
-docker cp mi_script.sql oracle-26ai-free:/tmp/
+# Copy script to the container
+docker cp my_script.sql oracle-26ai-free:/tmp/
 
-# Ejecutar manualmente
-docker exec -it oracle-26ai-free sqlplus / as sysdba @/tmp/mi_script.sql
+# Run manually
+docker exec -it oracle-26ai-free sqlplus / as sysdba @/tmp/my_script.sql
 ```
 
 ---
 
-## 📚 Ejemplos Adicionales
+## Additional Examples
 
-### Script de Setup: Crear Secuencias
+### Setup Script: Create Sequences
 
 ```sql
 -- scripts/setup/04_create_sequences.sql
@@ -224,7 +224,7 @@ CREATE SEQUENCE devuser.order_id_seq
     NOCYCLE;
 ```
 
-### Script de Startup: Verificar Conectividad
+### Startup Script: Verify Connectivity
 
 ```sql
 -- scripts/startup/02_verify_connectivity.sql
@@ -244,14 +244,14 @@ END;
 
 ---
 
-## 🔙 Volver
+## Back
 
-- [README Principal](../README.md)
-- [Documentación](../docs/)
+- [Main README](../README.md)
+- [Documentation](../docs/)
 
 ---
 
-## 🔗 Referencias
+## References
 
 - [Oracle Database SQL Language Reference](https://docs.oracle.com/en/database/oracle/oracle-database/23/sqlrf/)
 - [Oracle PL/SQL Language Reference](https://docs.oracle.com/en/database/oracle/oracle-database/23/lnpls/)

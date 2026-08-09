@@ -1,13 +1,13 @@
-# Documentación Oracle Database 26ai Free
+# Oracle Database 26ai Free Documentation
 
-Esta carpeta contiene documentación detallada para trabajar con Oracle Database 26ai Free en Docker.
+This folder contains detailed documentation for working with Oracle Database 26ai Free in Docker.
 
-## 📚 Guías Disponibles
+## Available Guides
 
 ### [CONNECTION_EXAMPLES.md](CONNECTION_EXAMPLES.md)
-Ejemplos completos de conexión a la base de datos Oracle desde diferentes lenguajes de programación y herramientas.
+Complete examples for connecting to the Oracle database from different programming languages and tools.
 
-**Contenido:**
+**Contents:**
 - SQL*Plus, SQL Developer, DBeaver
 - Java (JDBC)
 - Python (cx_Oracle, python-oracledb)
@@ -16,87 +16,77 @@ Ejemplos completos de conexión a la base de datos Oracle desde diferentes lengu
 - PHP (PDO)
 - Go (go-ora)
 - Spring Boot
-- Troubleshooting de conexiones
+- Connection troubleshooting
 
 ### [DOCKER_VOLUMES.md](DOCKER_VOLUMES.md)
-Guía completa para la gestión de volúmenes Docker, backup y restauración de datos.
+Complete guide for Docker volume management, data backup, and restoration.
 
-**Contenido:**
-- Comandos básicos de gestión de volúmenes
-- Backup y restauración automatizada
-- Migración de datos entre servidores
-- Monitoreo de espacio en disco
-- Scripts de utilidad
-- Mejores prácticas
+**Contents:**
+- Basic volume management commands
+- Automated backup and restoration
+- Data migration between servers
+- Disk space monitoring
+- Utility scripts
+- Best practices
 - Troubleshooting
 
 ### [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)
-Mapa completo de navegación del proyecto con casos de uso y flujos de trabajo.
+Complete project navigation map with use cases and workflows.
 
-**Contenido:**
-- Estructura visual del proyecto
-- Mapa de navegación rápida
-- Casos de uso comunes
-- Búsqueda rápida por tema
-- Niveles de conocimiento
-- Flujos de trabajo típicos
-
-### [RESUMEN_ACTUALIZACION.md](RESUMEN_ACTUALIZACION.md)
-Resumen detallado de todas las actualizaciones y cambios realizados en el proyecto.
-
-**Contenido:**
-- Cambios principales realizados
-- Estructura final del proyecto
-- Estadísticas del proyecto
-- Archivos nuevos creados
-- Mejoras implementadas
+**Contents:**
+- Visual project structure
+- Quick navigation map
+- Common use cases
+- Quick search by topic
+- Knowledge levels
+- Typical workflows
 
 ### [LISTENER_TROUBLESHOOTING.md](LISTENER_TROUBLESHOOTING.md)
-Guía completa de troubleshooting para problemas de conectividad y listener.
+Complete troubleshooting guide for connectivity and listener issues.
 
-**Contenido:**
-- Verificación del estado del listener
-- Pruebas de conectividad
-- Solución de problemas comunes
-- Checklist de verificación
-- Comandos de diagnóstico
-- Configuración de firewall
+**Contents:**
+- Listener status verification
+- Connectivity tests
+- Solutions to common problems
+- Verification checklist
+- Diagnostic commands
+- Firewall configuration
 
-### [DEVUSER_GUIDE.md](DEVUSER_GUIDE.md) ⭐ NUEVO
-Guía completa del usuario de desarrollo y schema de prueba.
+### [DEVUSER_GUIDE.md](DEVUSER_GUIDE.md) - NEW
+Complete guide to the development user and test schema.
 
-**Contenido:**
-- Credenciales y conexión
-- Schema de prueba incluido (tablas, vistas, procedimientos)
-- Consultas de ejemplo
-- Verificación de estado
-- Cómo recrear si es necesario
-- Permisos y uso recomendado
+**Contents:**
+- Credentials and connection
+- Included test schema (tables, views, procedures)
+- Example queries
+- Status verification
+- How to recreate if needed
+- Permissions and recommended usage
 
-### [REMOTE_CONNECTION_GUIDE.md](REMOTE_CONNECTION_GUIDE.md) 🔥 NUEVO
-Guía rápida para conectarse desde otro equipo en la red.
+### [REMOTE_CONNECTION_GUIDE.md](REMOTE_CONNECTION_GUIDE.md) - NEW
+Quick guide to connect from another machine on the network.
 
-**Contenido:**
-- Solución al error ORA-12541 desde otro equipo
-- Configuración de firewall en 3 pasos
-- Ejemplos de conexión remota (SQL*Plus, SQL Developer, JDBC, Python)
-- Verificación y troubleshooting
-- Checklist de diagnóstico
-- Usuarios disponibles para conexión remota
-
----
-
-## 🔙 Volver
-
-- [README Principal](../README.md)
-- [Scripts de Setup](../scripts/setup/)
-- [Scripts de Startup](../scripts/startup/)
+**Contents:**
+- Solution to the ORA-12541 error from another machine
+- Firewall configuration in 3 steps
+- Remote connection examples (SQL*Plus, SQL Developer, JDBC, Python)
+- Verification and troubleshooting
+- Diagnostic checklist
+- Users available for remote connection
 
 ---
 
-## 🔗 Enlaces Útiles
+## Back
 
-- [Documentación Oficial Oracle Database Free](https://oracle.com/database/free)
+- [Main README](../README.md)
+- [Setup Scripts](../scripts/setup/)
+- [Startup Scripts](../scripts/startup/)
+
+---
+
+## Useful Links
+
+- [Official Oracle Database Free Documentation](https://oracle.com/database/free)
 - [Oracle Container Registry](https://container-registry.oracle.com)
 - [Docker Documentation](https://docs.docker.com/)
 - [Docker Volumes](https://docs.docker.com/storage/volumes/)

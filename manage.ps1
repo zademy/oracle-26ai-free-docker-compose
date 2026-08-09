@@ -135,7 +135,7 @@ function Clean-Database {
         docker-compose down
         
         Write-Host "Removing Docker managed volume..." -ForegroundColor Yellow
-        $volumeName = "oracle-26_oracle-data"
+        $volumeName = "oracle-26ai-free_oracle-data"
         
         # Try to remove the volume
         docker volume rm $volumeName 2>$null

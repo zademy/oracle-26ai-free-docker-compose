@@ -1,244 +1,236 @@
-# Estructura del Proyecto Oracle Database 26ai Free
+# Oracle Database 26ai Free Project Structure
 
-## 📊 Vista General
+## Overview
 
 ```
-oracle-26/
+oracle-26ai-free-docker-compose/
 │
-├── 🐳 Archivos Docker
-│   ├── docker-compose.yml              # Configuración básica y recomendada
-│   └── docker-compose.advanced.yml     # Configuración con variables de entorno
+├── Docker Files
+│   └── docker-compose.yml              # Single Compose file, configured via .env
 │
-├── ⚙️ Configuración
-│   ├── .env.example                    # Plantilla de variables de entorno
-│   └── .gitignore                      # Archivos excluidos de Git
+├── Configuration
+│   ├── .env.example                    # Environment variable template
+│   └── .gitignore                      # Files excluded from Git
 │
-├── 🔧 Scripts de Gestión
-│   └── manage.ps1                      # Utilidad PowerShell (start, stop, logs, etc.)
+├── Management Scripts
+│   └── manage.ps1                      # PowerShell utility (start, stop, logs, etc.)
 │
-├── 📝 Scripts de Base de Datos
+├── Database Scripts
 │   └── scripts/
-│       ├── README.md                   # Guía de scripts
-│       ├── setup/                      # Ejecutados una vez al crear la BD
+│       ├── README.md                   # Scripts guide
+│       ├── setup/                      # Run once when the DB is created
 │       │   ├── 01_create_tablespaces.sql
 │       │   └── 02_create_app_user.sql
-│       └── startup/                    # Ejecutados cada vez que inicia
+│       └── startup/                    # Run on every start
 │           └── 01_startup_checks.sql
 │
-├── 📚 Documentación
-│   ├── README.md                       # Documentación principal ⭐ INICIO AQUÍ
+├── Documentation
+│   ├── README.md                       # Main documentation - START HERE
 │   ├── docs/
-│   │   ├── README.md                   # Índice de documentación
-│   │   ├── CONNECTION_EXAMPLES.md      # Ejemplos: Java, Python, Node.js, etc.
-│   │   └── DOCKER_VOLUMES.md           # Gestión de volúmenes y backups
+│   │   ├── README.md                   # Documentation index
+│   │   ├── CONNECTION_EXAMPLES.md      # Examples: Java, Python, Node.js, etc.
+│   │   └── DOCKER_VOLUMES.md           # Volume management and backups
 │   │
-│   ├── CHANGELOG.md                    # Historial de cambios
-│   ├── LICENSE.md                      # Información de licencias
-│   └── CONTRIBUTING.md                 # Guía de contribución
+│   ├── CHANGELOG.md                    # Change history
+│   ├── LICENSE.md                      # License information
+│   └── CONTRIBUTING.md                 # Contribution guide
 │
-└── 📄 Este Archivo
-    └── PROJECT_STRUCTURE.md            # Navegación del proyecto
+└── This File
+    └── PROJECT_STRUCTURE.md            # Project navigation
 ```
 
 ---
 
-## 🗺️ Mapa de Navegación Rápida
+## Quick Navigation Map
 
-### 🚀 Para Comenzar
+### Getting Started
 
-| Documento | Propósito | Audiencia |
+| Document | Purpose | Audience |
 |-----------|-----------|-----------|
-| [README.md](README.md) | **INICIO AQUÍ** - Guía de inicio rápido | Todos |
-| [docker-compose.yml](docker-compose.yml) | Configuración Docker lista para usar | Usuarios |
+| [README.md](README.md) | **START HERE** - Quick start guide | Everyone |
+| [docker-compose.yml](docker-compose.yml) | Ready-to-use Docker configuration | Users |
 
-### 📖 Documentación Detallada
+### Detailed Documentation
 
-| Documento | Contenido | Cuándo Usarlo |
+| Document | Contents | When to Use |
 |-----------|-----------|---------------|
-| [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md) | Conexiones desde 7+ lenguajes | Conectar tu app a Oracle |
-| [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md) | Backups, restauración, migración | Gestionar datos |
-| [scripts/README.md](scripts/README.md) | Guía de scripts personalizados | Automatizar tareas |
+| [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md) | Connections from 7+ languages | Connecting your app to Oracle |
+| [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md) | Backups, restore, migration | Managing data |
+| [scripts/README.md](scripts/README.md) | Custom scripts guide | Automating tasks |
 
-### 🔧 Desarrollo y Contribución
+### Development and Contribution
 
-| Documento | Contenido | Cuándo Usarlo |
+| Document | Contents | When to Use |
 |-----------|-----------|---------------|
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Cómo contribuir al proyecto | Antes de hacer PR |
-| [CHANGELOG.md](CHANGELOG.md) | Historial de versiones | Ver cambios |
-| [LICENSE.md](LICENSE.md) | Términos de uso | Cuestiones legales |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute to the project | Before opening a PR |
+| [CHANGELOG.md](CHANGELOG.md) | Version history | Reviewing changes |
+| [LICENSE.md](LICENSE.md) | Terms of use | Legal matters |
 
 ---
 
-## 🎯 Casos de Uso Comunes
+## Common Use Cases
 
-### Caso 1: "Quiero iniciar Oracle Database rápidamente"
+### Case 1: "I want to start Oracle Database quickly"
 
 ```
-1. README.md (sección "Inicio Rápido")
+1. README.md ("Quick Start" section)
 2. docker-compose up -d
-3. ¡Listo!
+3. Done!
 ```
 
-### Caso 2: "Necesito conectar mi aplicación Java/Python/Node.js"
+### Case 2: "I need to connect my Java/Python/Node.js application"
 
 ```
 1. docs/CONNECTION_EXAMPLES.md
-2. Buscar tu lenguaje
-3. Copiar y adaptar ejemplo
+2. Find your language
+3. Copy and adapt the example
 ```
 
-### Caso 3: "Quiero hacer backup de mi base de datos"
+### Case 3: "I want to back up my database"
 
 ```
 1. docs/DOCKER_VOLUMES.md
-2. Sección "Backup y Restauración"
-3. Ejecutar comandos
+2. "Backup and Restore" section
+3. Run the commands
 ```
 
-### Caso 4: "Necesito ejecutar scripts al iniciar la BD"
+### Case 4: "I need to run scripts when the DB starts"
 
 ```
 1. scripts/README.md
-2. Crear script en scripts/setup/ o scripts/startup/
-3. Descomentar líneas en docker-compose.yml
+2. Create a script in scripts/setup/ or scripts/startup/
+3. Mount them in docker-compose.yml
 ```
 
-### Caso 5: "Quiero gestionar el contenedor fácilmente"
+### Case 5: "I want to manage the container easily"
 
 ```
 1. manage.ps1 help
-2. Usar comandos: start, stop, logs, connect, etc.
+2. Use commands: start, stop, logs, connect, etc.
 ```
 
 ---
 
-## 📦 Componentes del Proyecto
+## Project Components
 
-### 🐳 Docker Compose
+### Docker Compose
 
-#### docker-compose.yml (Recomendado)
+#### docker-compose.yml
 ```yaml
-✅ Configuración básica y probada
-✅ Puerto 1521 expuesto
-✅ Volumen Docker administrado
-✅ Health checks
-✅ Sin límites de recursos
+Single consolidated Compose file configured via .env
+Port 1521 exposed
+Docker-managed volume: oracle-26ai-free_oracle-data
+Health checks targeting FREEPDB1
+Resource limits (CPU/RAM), init: true, ulimits
+Setup and startup scripts mounted read-only
 ```
 
-#### docker-compose.advanced.yml
-```yaml
-✅ Variables de entorno desde .env
-✅ Scripts de setup/startup montados
-✅ Labels para organización
-✅ Mismas características que básico
-```
-
-### 🔧 Script de Gestión (manage.ps1)
+### Management Script (manage.ps1)
 
 ```powershell
-Comandos disponibles:
-├── start       # Iniciar contenedor
-├── stop        # Detener contenedor
-├── restart     # Reiniciar contenedor
-├── status      # Ver estado
-├── logs        # Ver logs en tiempo real
-├── connect     # Conectar con SQL*Plus
-├── password    # Cambiar contraseña
-└── clean       # Limpiar datos (destructivo)
+Available commands:
+├── start       # Start container
+├── stop        # Stop container
+├── restart     # Restart container
+├── status      # View status
+├── logs        # View real-time logs
+├── connect     # Connect with SQL*Plus
+├── password    # Change password
+└── clean       # Clean data (destructive)
 ```
 
-### 📝 Scripts SQL
+### SQL Scripts
 
-#### Setup Scripts (Una vez)
+#### Setup Scripts (run once)
 ```
 scripts/setup/
-├── 01_create_tablespaces.sql    # Tablespaces personalizados
-└── 02_create_app_user.sql       # Usuario de aplicación
+├── 01_create_tablespaces.sql    # Custom tablespaces
+└── 02_create_app_user.sql       # Application user
 ```
 
-#### Startup Scripts (Cada inicio)
+#### Startup Scripts (every start)
 ```
 scripts/startup/
-└── 01_startup_checks.sql        # Verificaciones de salud
+└── 01_startup_checks.sql        # Health checks
 ```
 
 ---
 
-## 🔍 Búsqueda Rápida por Tema
+## Quick Search by Topic
 
-### 🔌 Conexión
-- **SQL*Plus:** [README.md](README.md#conectarse-a-la-base-de-datos)
+### Connection
+- **SQL*Plus:** [README.md](README.md#connecting-to-the-database)
 - **Java:** [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md#java-jdbc)
 - **Python:** [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md#python-cx_oracle)
 - **Node.js:** [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md#nodejs-node-oracledb)
-- **.NET:** [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md#net-oraclemanagedataaccess)
+- **.NET:** [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md#net-oraclemanageddataaccess)
 
-### 💾 Datos
-- **Persistencia:** [README.md](README.md#persistencia-de-datos)
-- **Backups:** [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md#backup-y-restauración)
-- **Volúmenes:** [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md#comandos-básicos-de-gestión)
-- **Migración:** [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md#migración-de-datos)
+### Data
+- **Persistence:** [README.md](README.md#data-persistence)
+- **Backups:** [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md#backup-and-restore)
+- **Volumes:** [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md#basic-management-commands)
+- **Migration:** [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md#data-migration)
 
-### ⚙️ Configuración
-- **Variables de entorno:** [.env.example](.env.example)
-- **Character set:** [README.md](README.md#configuración-avanzada)
-- **Archive log:** [README.md](README.md#configuración-avanzada)
-- **Scripts personalizados:** [scripts/README.md](scripts/README.md)
+### Configuration
+- **Environment variables:** [.env.example](.env.example)
+- **Character set:** [README.md](README.md#advanced-configuration)
+- **Archive log:** [README.md](README.md#advanced-configuration)
+- **Custom scripts:** [scripts/README.md](scripts/README.md)
 
-### 🔧 Troubleshooting
-- **Problemas comunes:** [README.md](README.md#troubleshooting)
-- **Volúmenes:** [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md#troubleshooting)
-- **Conexiones:** [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md#troubleshooting)
+### Troubleshooting
+- **Common issues:** [README.md](README.md#troubleshooting)
+- **Volumes:** [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md#troubleshooting)
+- **Connections:** [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md#troubleshooting)
 
 ---
 
-## 📊 Estadísticas del Proyecto
+## Project Statistics
 
 ```
-Total de archivos:          15+
-Líneas de documentación:    ~2000+
-Ejemplos de código:         30+
-Lenguajes cubiertos:        7+ (Java, Python, Node.js, .NET, PHP, Go, SQL)
-Scripts de gestión:         1 PowerShell + 3 SQL
-Configuraciones Docker:     2 variantes
+Total files:               15+
+Documentation lines:       ~2000+
+Code examples:             30+
+Languages covered:         7+ (Java, Python, Node.js, .NET, PHP, Go, SQL)
+Management scripts:        1 PowerShell + 3 SQL
+Docker configurations:     1 consolidated file
 ```
 
 ---
 
-## 🎓 Niveles de Conocimiento
+## Knowledge Levels
 
-### 👶 Principiante
-**Lee primero:**
-1. [README.md](README.md) - Completo
-2. [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md) - Tu lenguaje
-3. Ejecuta: `docker-compose up -d`
+### Beginner
+**Read first:**
+1. [README.md](README.md) - In full
+2. [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md) - Your language
+3. Run: `docker-compose up -d`
 
-### 👨‍💻 Intermedio
-**Explora:**
-1. [scripts/README.md](scripts/README.md) - Scripts personalizados
-2. [manage.ps1](manage.ps1) - Automatización
-3. [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md) - Gestión de datos
+### Intermediate
+**Explore:**
+1. [scripts/README.md](scripts/README.md) - Custom scripts
+2. [manage.ps1](manage.ps1) - Automation
+3. [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md) - Data management
 
-### 🧙 Avanzado
-**Profundiza en:**
-1. [docker-compose.advanced.yml](docker-compose.advanced.yml) - Personalización
-2. [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md) - Backups automatizados
-3. [CONTRIBUTING.md](CONTRIBUTING.md) - Contribuir al proyecto
+### Advanced
+**Go deeper into:**
+1. [docker-compose.yml](docker-compose.yml) - Customization via .env
+2. [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md) - Automated backups
+3. [CONTRIBUTING.md](CONTRIBUTING.md) - Contributing to the project
 
 ---
 
-## 🔄 Flujos de Trabajo Típicos
+## Typical Workflows
 
-### Flujo 1: Desarrollo Local
+### Workflow 1: Local Development
 ```mermaid
 graph LR
-    A[Clonar Repo] --> B[docker-compose up]
-    B --> C[Conectar App]
-    C --> D[Desarrollar]
+    A[Clone Repo] --> B[docker-compose up]
+    B --> C[Connect App]
+    C --> D[Develop]
     D --> E[docker-compose down]
 ```
 
-### Flujo 2: CI/CD
+### Workflow 2: CI/CD
 ```mermaid
 graph LR
     A[Pipeline Start] --> B[Docker Compose Up]
@@ -247,10 +239,10 @@ graph LR
     D --> E[Teardown]
 ```
 
-### Flujo 3: Producción
+### Workflow 3: Production
 ```mermaid
 graph LR
-    A[Deploy] --> B[Config .env]
+    A[Deploy] --> B[Configure .env]
     B --> C[Mount Scripts]
     C --> D[Start Container]
     D --> E[Health Check]
@@ -259,29 +251,29 @@ graph LR
 
 ---
 
-## 🆘 ¿Necesitas Ayuda?
+## Need Help?
 
-| Pregunta | Dónde Encontrar Respuesta |
+| Question | Where to Find the Answer |
 |----------|---------------------------|
-| ¿Cómo inicio la base de datos? | [README.md](README.md#inicio-rápido) |
-| ¿Cómo me conecto desde Python? | [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md#python-cx_oracle) |
-| ¿Cómo hago un backup? | [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md#crear-un-backup) |
-| ¿Cómo agrego scripts? | [scripts/README.md](scripts/README.md#scripts-de-setup) |
-| ¿Cómo contribuyo? | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| El contenedor no inicia | [README.md](README.md#troubleshooting) |
-| ¿Qué licencia tiene? | [LICENSE.md](LICENSE.md) |
+| How do I start the database? | [README.md](README.md#quick-start) |
+| How do I connect from Python? | [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md#python-cx_oracle) |
+| How do I make a backup? | [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md#create-a-backup) |
+| How do I add scripts? | [scripts/README.md](scripts/README.md#setup-scripts) |
+| How do I contribute? | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| The container won't start | [README.md](README.md#troubleshooting) |
+| What license does it have? | [LICENSE.md](LICENSE.md) |
 
 ---
 
-## 🌟 Próximos Pasos Sugeridos
+## Suggested Next Steps
 
-Después de leer este documento:
+After reading this document:
 
-1. **Nuevos usuarios:** Lee [README.md](README.md) de principio a fin
-2. **Desarrolladores:** Consulta [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md)
-3. **Administradores:** Revisa [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md)
-4. **Contribuidores:** Lee [CONTRIBUTING.md](CONTRIBUTING.md)
+1. **New users:** Read [README.md](README.md) from start to finish
+2. **Developers:** Consult [docs/CONNECTION_EXAMPLES.md](docs/CONNECTION_EXAMPLES.md)
+3. **Administrators:** Review [docs/DOCKER_VOLUMES.md](docs/DOCKER_VOLUMES.md)
+4. **Contributors:** Read [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ---
 
-**💡 Tip:** Guarda este archivo en marcadores para referencia rápida!
+**Tip:** Bookmark this file for quick reference!

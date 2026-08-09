@@ -1,50 +1,50 @@
-# Guía Rápida - Usuario de Desarrollo (DEVUSER)
+# Quick Guide - Development User (DEVUSER)
 
-## 🚀 Usuario Creado Exitosamente
+## User Created Successfully
 
-El usuario de desarrollo ha sido configurado con éxito:
+The development user has been configured successfully:
 
 ```
-Usuario: devuser
+Username: devuser
 Password: DevPassword123
-Base de datos: FREEPDB1
-Conexión: devuser/DevPassword123@//localhost:1521/FREEPDB1
+Database: FREEPDB1
+Connection: devuser/DevPassword123@//localhost:1521/FREEPDB1
 ```
 
 ---
 
-## 📊 Schema de Prueba Incluido
+## Test Schema Included
 
-### Tablas Creadas:
+### Created Tables:
 
-1. **DEPARTMENTS** (4 registros)
-   - Departamentos: Engineering, Sales, Marketing, HR
+1. **DEPARTMENTS** (4 records)
+   - Departments: Engineering, Sales, Marketing, HR
    
-2. **EMPLOYEES** (4 registros)
-   - Empleados con información completa
+2. **EMPLOYEES** (4 records)
+   - Employees with complete information
 
-3. **PROJECTS** (3 proyectos)
+3. **PROJECTS** (3 projects)
    - Database Migration, Mobile App, Cloud Migration
    
 4. **EMPLOYEE_PROJECTS**
-   - Relación empleados-proyectos
+   - Employee-project relationship
 
-### Vistas:
-- `V_EMPLOYEE_DETAILS` - Vista combinada de empleados y departamentos
-- `V_PROJECT_ASSIGNMENTS` - Vista de asignaciones de proyectos
+### Views:
+- `V_EMPLOYEE_DETAILS` - Combined view of employees and departments
+- `V_PROJECT_ASSIGNMENTS` - Project assignments view
 
-### Procedimientos:
-- `ADD_EMPLOYEE` - Agregar nuevos empleados
-- `GET_EMPLOYEE_COUNT` - Contar empleados
+### Procedures:
+- `ADD_EMPLOYEE` - Add new employees
+- `GET_EMPLOYEE_COUNT` - Count employees
 
 ### Triggers:
-- Actualización automática de timestamps en UPDATE
+- Automatic timestamp update on UPDATE
 
 ---
 
-## 🔌 Conectarse
+## Connect
 
-### Desde fuera del contenedor:
+### From outside the container:
 
 ```bash
 # SQL*Plus
@@ -63,7 +63,7 @@ connection = oracledb.connect(
 )
 ```
 
-### Desde dentro del contenedor:
+### From inside the container:
 
 ```powershell
 docker exec -it oracle-26ai-free sqlplus devuser/DevPassword123@FREEPDB1
@@ -71,22 +71,22 @@ docker exec -it oracle-26ai-free sqlplus devuser/DevPassword123@FREEPDB1
 
 ---
 
-## 🧪 Consultas de Prueba
+## Test Queries
 
 ```sql
--- Ver todos los empleados con su departamento
+-- View all employees with their department
 SELECT * FROM V_EMPLOYEE_DETAILS;
 
--- Ver asignaciones de proyectos
+-- View project assignments
 SELECT * FROM V_PROJECT_ASSIGNMENTS;
 
--- Contar empleados
+-- Count employees
 SELECT GET_EMPLOYEE_COUNT() AS total_employees FROM DUAL;
 
--- Agregar un nuevo empleado
+-- Add a new employee
 EXEC ADD_EMPLOYEE('Carlos', 'Martinez', 'carlos.martinez@company.com', 1, 75000);
 
--- Ver estadísticas
+-- View statistics
 SELECT 
     (SELECT COUNT(*) FROM DEPARTMENTS) AS departments,
     (SELECT COUNT(*) FROM EMPLOYEES) AS employees,
@@ -96,76 +96,76 @@ FROM DUAL;
 
 ---
 
-## ⚠️ Nota Importante
+## Important Note
 
-Si la base de datos YA EXISTÍA antes de agregar el script `02_create_dev_user.sql`, necesitas ejecutarlo manualmente:
+If the database ALREADY EXISTED before adding the `02_create_dev_user.sql` script, you need to run it manually:
 
-### Opción 1: Ejecutar manualmente (una vez)
+### Option 1: Run manually (once)
 
 ```powershell
 docker exec oracle-26ai-free bash -c 'sqlplus sys/OraclePassword123@FREE as sysdba @/opt/oracle/scripts/setup/02_create_dev_user.sql'
 ```
 
-### Opción 2: Recrear el volumen (borra todos los datos)
+### Option 2: Recreate the volume (deletes all data)
 
 ```powershell
 docker-compose down
-docker volume rm oracle-26_oracle-data
+docker volume rm oracle-26ai-free_oracle-data
 docker-compose up -d
 ```
 
-**⏱️ Espera ~10 minutos** para que la base de datos se cree desde cero y ejecute todos los scripts de setup automáticamente.
+**Wait ~10 minutes** for the database to be created from scratch and automatically run all setup scripts.
 
 ---
 
-## 🔐 Permisos del Usuario DEVUSER
+## DEVUSER Permissions
 
-El usuario tiene permisos COMPLETOS para desarrollo:
+The user has FULL permissions for development:
 
-- ✅ CREATE, ALTER, DROP de todos los objetos
-- ✅ SELECT, INSERT, UPDATE, DELETE en cualquier tabla
-- ✅ EXECUTE en cualquier procedimiento
-- ✅ DEBUG de sesiones y procedimientos
-- ✅ UNLIMITED TABLESPACE
-- ✅ Roles: CONNECT, RESOURCE
+- CREATE, ALTER, DROP of all objects
+- SELECT, INSERT, UPDATE, DELETE on any table
+- EXECUTE on any procedure
+- DEBUG sessions and procedures
+- UNLIMITED TABLESPACE
+- Roles: CONNECT, RESOURCE
 
-**⚠️ NO usar en producción** - Solo para desarrollo y pruebas
+**Do NOT use in production** - For development and testing only
 
 ---
 
-## 📋 Verificar Estado
+## Verify Status
 
 ```powershell
-# Verificar que el usuario existe
+# Verify the user exists
 docker exec oracle-26ai-free bash -c 'echo "SELECT username, account_status FROM dba_users WHERE username = '\''DEVUSER'\'';" | sqlplus -s sys/OraclePassword123@FREE as sysdba'
 
-# Ver tablas del usuario
+# View user tables
 docker exec oracle-26ai-free bash -c 'echo "SELECT table_name FROM user_tables ORDER BY table_name;" | sqlplus -s devuser/DevPassword123@FREEPDB1'
 
-# Ver privilegios
+# View privileges
 docker exec oracle-26ai-free bash -c 'echo "SELECT COUNT(*) AS privilege_count FROM dba_sys_privs WHERE grantee = '\''DEVUSER'\'';" | sqlplus -s sys/OraclePassword123@FREE as sysdba'
 ```
 
 ---
 
-## 🎯 Uso Recomendado
+## Recommended Usage
 
-### Para Desarrollo:
+### For Development:
 ```sql
--- Usa DEVUSER en lugar de SYS/SYSTEM
+-- Use DEVUSER instead of SYS/SYSTEM
 sqlplus devuser/DevPassword123@//localhost:1521/FREEPDB1
 ```
 
-### Para Administración:
+### For Administration:
 ```sql
--- Usa SYS solo cuando necesites permisos de administrador
+-- Use SYS only when you need administrator privileges
 sqlplus sys/OraclePassword123@//localhost:1521/FREE as sysdba
 ```
 
 ---
 
-## 📚 Recursos
+## Resources
 
-- Schema completo en: `/opt/oracle/scripts/setup/02_create_dev_user.sql`
-- Documentación: `docs/CONNECTION_EXAMPLES.md`
-- Más ejemplos: `scripts/README.md`
+- Full schema at: `/opt/oracle/scripts/setup/02_create_dev_user.sql`
+- Documentation: `docs/CONNECTION_EXAMPLES.md`
+- More examples: `scripts/README.md`

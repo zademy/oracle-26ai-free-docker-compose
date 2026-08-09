@@ -1,39 +1,39 @@
-# Gestión de Volúmenes Docker para Oracle Database
+# Docker Volume Management for Oracle Database
 
-Este documento explica cómo gestionar los volúmenes Docker utilizados por Oracle Database 26ai Free.
+This document explains how to manage the Docker volumes used by Oracle Database 26ai Free.
 
-## Volúmenes Administrados por Docker
+## Docker-Managed Volumes
 
-Los datos de la base de datos se almacenan en un volumen administrado por Docker llamado `oracle-data`. Esto tiene varias ventajas:
+The database data is stored in a Docker-managed volume named `oracle-data`. This has several advantages:
 
-✅ **Mejor rendimiento** - Docker optimiza el almacenamiento según el sistema operativo  
-✅ **Portable** - Los volúmenes pueden moverse entre hosts fácilmente  
-✅ **Seguro** - Docker gestiona permisos automáticamente  
-✅ **No contamina** - No crea directorios en tu proyecto  
+- **Better performance** - Docker optimizes storage based on the operating system
+- **Portable** - Volumes can be moved between hosts easily
+- **Secure** - Docker manages permissions automatically
+- **Non-polluting** - Does not create directories in your project
 
 ---
 
-## Comandos Básicos de Gestión
+## Basic Management Commands
 
-### Ver todos los volúmenes
+### View all volumes
 
 ```powershell
 docker volume ls
 ```
 
-### Inspeccionar el volumen de Oracle
+### Inspect the Oracle volume
 
 ```powershell
-docker volume inspect oracle-26_oracle-data
+docker volume inspect oracle-26ai-free_oracle-data
 ```
 
-Esto mostrará información detallada como:
-- Ubicación física en el sistema
-- Driver utilizado
-- Fecha de creación
-- Tamaño
+This will show detailed information such as:
+- Physical location on the system
+- Driver used
+- Creation date
+- Size
 
-### Ver el tamaño del volumen
+### View the volume size
 
 ```powershell
 docker system df -v
@@ -41,41 +41,41 @@ docker system df -v
 
 ---
 
-## Backup y Restauración
+## Backup and Restore
 
-### Crear un Backup
+### Create a Backup
 
 ```powershell
-# Crear directorio para backups si no existe
+# Create backups directory if it does not exist
 mkdir backups -Force
 
-# Crear backup del volumen (con timestamp)
+# Create a volume backup (with timestamp)
 $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
 docker run --rm `
-  -v oracle-26_oracle-data:/data `
+  -v oracle-26ai-free_oracle-data:/data `
   -v ${PWD}/backups:/backup `
   ubuntu tar czf /backup/oracle-backup-$timestamp.tar.gz -C /data .
 ```
 
-### Restaurar desde Backup
+### Restore from Backup
 
 ```powershell
-# Detener el contenedor primero
+# Stop the container first
 docker-compose down
 
-# Restaurar desde el backup más reciente
+# Restore from the most recent backup
 $latestBackup = Get-ChildItem .\backups\oracle-backup-*.tar.gz | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 
 docker run --rm `
-  -v oracle-26_oracle-data:/data `
+  -v oracle-26ai-free_oracle-data:/data `
   -v ${PWD}/backups:/backup `
   ubuntu tar xzf /backup/$($latestBackup.Name) -C /data
 
-# Reiniciar el contenedor
+# Restart the container
 docker-compose up -d
 ```
 
-### Script de Backup Automatizado
+### Automated Backup Script
 
 ```powershell
 # backup-oracle.ps1
@@ -86,14 +86,14 @@ $backupFile = "oracle-backup-$timestamp.tar.gz"
 Write-Host "Creating backup: $backupFile" -ForegroundColor Green
 
 docker run --rm `
-  -v oracle-26_oracle-data:/data `
+  -v oracle-26ai-free_oracle-data:/data `
   -v ${PWD}/backups:/backup `
   ubuntu tar czf /backup/$backupFile -C /data .
 
 if ($LASTEXITCODE -eq 0) {
     Write-Host "Backup created successfully!" -ForegroundColor Green
     
-    # Opcional: Eliminar backups antiguos (más de 7 días)
+    # Optional: Remove old backups (older than 7 days)
     Get-ChildItem $backupDir -Filter "oracle-backup-*.tar.gz" | 
         Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-7) } | 
         Remove-Item -Force
@@ -106,49 +106,49 @@ if ($LASTEXITCODE -eq 0) {
 
 ---
 
-## Migración de Datos
+## Data Migration
 
-### Copiar volumen a otro servidor
+### Copy volume to another server
 
-**En el servidor origen:**
+**On the source server:**
 
 ```powershell
-# Crear backup
+# Create backup
 docker run --rm `
-  -v oracle-26_oracle-data:/data `
+  -v oracle-26ai-free_oracle-data:/data `
   -v ${PWD}:/backup `
   ubuntu tar czf /backup/oracle-migration.tar.gz -C /data .
 
-# Transferir oracle-migration.tar.gz al servidor destino
+# Transfer oracle-migration.tar.gz to the destination server
 ```
 
-**En el servidor destino:**
+**On the destination server:**
 
 ```powershell
-# Crear el volumen
-docker volume create oracle-26_oracle-data
+# Create the volume
+docker volume create oracle-26ai-free_oracle-data
 
-# Restaurar los datos
+# Restore the data
 docker run --rm `
-  -v oracle-26_oracle-data:/data `
+  -v oracle-26ai-free_oracle-data:/data `
   -v ${PWD}:/backup `
   ubuntu tar xzf /backup/oracle-migration.tar.gz -C /data
 
-# Iniciar el contenedor
+# Start the container
 docker-compose up -d
 ```
 
 ---
 
-## Exportar/Importar Datos Lógicos
+## Export/Import Logical Data
 
-### Exportar esquemas usando Data Pump
+### Export schemas using Data Pump
 
 ```powershell
-# Crear directorio para dumps
+# Create directory for dumps
 docker exec oracle-26ai-free mkdir -p /opt/oracle/admin/FREE/dpdump
 
-# Exportar esquema
+# Export schema
 docker exec oracle-26ai-free expdp system/OraclePassword123@FREEPDB1 \
   DIRECTORY=DATA_PUMP_DIR \
   DUMPFILE=export_$(Get-Date -Format "yyyyMMdd").dmp \
@@ -156,7 +156,7 @@ docker exec oracle-26ai-free expdp system/OraclePassword123@FREEPDB1 \
   SCHEMAS=APPUSER
 ```
 
-### Copiar dump al host
+### Copy dump to host
 
 ```powershell
 docker cp oracle-26ai-free:/opt/oracle/admin/FREE/dpdump/export_20251019.dmp ./backups/
@@ -164,132 +164,132 @@ docker cp oracle-26ai-free:/opt/oracle/admin/FREE/dpdump/export_20251019.dmp ./b
 
 ---
 
-## Limpiar Volúmenes
+## Clean Volumes
 
-### Eliminar el volumen de Oracle (⚠️ DESTRUCTIVO)
+### Remove the Oracle volume (DESTRUCTIVE)
 
 ```powershell
-# Detener y eliminar el contenedor
+# Stop and remove the container
 docker-compose down
 
-# Eliminar el volumen
-docker volume rm oracle-26_oracle-data
+# Remove the volume
+docker volume rm oracle-26ai-free_oracle-data
 ```
 
-### Eliminar todos los volúmenes no utilizados
+### Remove all unused volumes
 
 ```powershell
-# Ver volúmenes huérfanos
+# View orphaned volumes
 docker volume ls -f dangling=true
 
-# Eliminar volúmenes no utilizados
+# Remove unused volumes
 docker volume prune
 ```
 
 ---
 
-## Monitoreo de Espacio
+## Space Monitoring
 
-### Ver cuánto espacio usa Docker
+### View how much space Docker uses
 
 ```powershell
 docker system df
 ```
 
-### Ver detalles de cada volumen
+### View details of each volume
 
 ```powershell
 docker system df -v
 ```
 
-### Liberar espacio (sin afectar volúmenes en uso)
+### Free up space (without affecting in-use volumes)
 
 ```powershell
-# Limpiar build cache, contenedores detenidos, redes e imágenes sin usar
+# Clean build cache, stopped containers, networks, and unused images
 docker system prune -a
 
-# Limpiar solo volúmenes no utilizados
+# Clean only unused volumes
 docker volume prune
 ```
 
 ---
 
-## Ubicación Física de los Volúmenes
+## Physical Location of Volumes
 
-### Windows con Docker Desktop
+### Windows with Docker Desktop
 
-Los volúmenes se almacenan dentro de la VM de Docker Desktop:
+Volumes are stored inside the Docker Desktop VM:
 
 ```powershell
-# Ver ubicación
-docker volume inspect oracle-26_oracle-data --format '{{.Mountpoint}}'
+# View location
+docker volume inspect oracle-26ai-free_oracle-data --format '{{.Mountpoint}}'
 ```
 
-Para acceder a los archivos (avanzado):
+To access the files (advanced):
 
 ```powershell
-# Acceder a la VM de Docker Desktop
+# Access the Docker Desktop VM
 docker run -it --rm --privileged --pid=host alpine nsenter -t 1 -m -u -n -i sh
 
-# Dentro de la VM, navegar a:
-cd /var/lib/docker/volumes/oracle-26_oracle-data/_data
+# Inside the VM, navigate to:
+cd /var/lib/docker/volumes/oracle-26ai-free_oracle-data/_data
 ```
 
 ---
 
 ## Troubleshooting
 
-### El volumen no se elimina
+### The volume cannot be removed
 
 ```powershell
-# Ver qué contenedores lo están usando
-docker ps -a --filter volume=oracle-26_oracle-data
+# View which containers are using it
+docker ps -a --filter volume=oracle-26ai-free_oracle-data
 
-# Eliminar contenedores que lo usan
+# Remove containers that use it
 docker rm -f <container_id>
 
-# Intentar eliminar el volumen nuevamente
-docker volume rm oracle-26_oracle-data
+# Try to remove the volume again
+docker volume rm oracle-26ai-free_oracle-data
 ```
 
-### Permiso denegado al restaurar
+### Permission denied on restore
 
 ```powershell
-# Usar el usuario correcto (oracle = uid:54321)
+# Use the correct user (oracle = uid:54321)
 docker run --rm -u 54321:54321 `
-  -v oracle-26_oracle-data:/data `
+  -v oracle-26ai-free_oracle-data:/data `
   -v ${PWD}/backups:/backup `
   ubuntu tar xzf /backup/oracle-backup.tar.gz -C /data
 ```
 
-### Volumen lleno
+### Volume full
 
 ```powershell
-# Verificar espacio disponible
+# Verify available space
 docker exec oracle-26ai-free df -h /opt/oracle/oradata
 
-# Limpiar archive logs dentro del contenedor
+# Clean archive logs inside the container
 docker exec -it oracle-26ai-free sqlplus / as sysdba
 # SQL> @?/rdbms/admin/catnoarc.sql
 ```
 
 ---
 
-## Mejores Prácticas
+## Best Practices
 
-1. **Backups Regulares**: Automatiza backups diarios o semanales
-2. **Retención**: Mantén al menos 3-7 días de backups
-3. **Monitoreo**: Revisa el espacio usado regularmente
-4. **Testing**: Prueba tus restauraciones periódicamente
-5. **Documentación**: Documenta tu estrategia de backup
+1. **Regular Backups**: Automate daily or weekly backups
+2. **Retention**: Keep at least 3-7 days of backups
+3. **Monitoring**: Regularly review used space
+4. **Testing**: Test your restores periodically
+5. **Documentation**: Document your backup strategy
 
 ---
 
-## Scripts de Utilidad
+## Utility Scripts
 
-### Script de Backup Completo
+### Full Backup Script
 
-Crear archivo `backup-oracle.ps1`:
+Create file `backup-oracle.ps1`:
 
 ```powershell
 param(
@@ -299,14 +299,14 @@ param(
 
 $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
 $backupFile = "oracle-backup-$timestamp.tar.gz"
-$volumeName = "oracle-26_oracle-data"
+$volumeName = "oracle-26ai-free_oracle-data"
 
-# Crear directorio de backups
+# Create backups directory
 New-Item -ItemType Directory -Force -Path $BackupDir | Out-Null
 
 Write-Host "Starting backup of $volumeName..." -ForegroundColor Cyan
 
-# Crear backup
+# Create backup
 docker run --rm `
   -v ${volumeName}:/data `
   -v ${PWD}/${BackupDir}:/backup `
@@ -316,11 +316,11 @@ if ($LASTEXITCODE -eq 0) {
     $backupPath = Join-Path $BackupDir $backupFile
     $size = (Get-Item $backupPath).Length / 1MB
     
-    Write-Host "✓ Backup created successfully!" -ForegroundColor Green
+    Write-Host "Backup created successfully!" -ForegroundColor Green
     Write-Host "  File: $backupFile" -ForegroundColor White
     Write-Host "  Size: $([math]::Round($size, 2)) MB" -ForegroundColor White
     
-    # Limpiar backups antiguos
+    # Clean old backups
     $oldBackups = Get-ChildItem $BackupDir -Filter "oracle-backup-*.tar.gz" | 
         Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-$RetentionDays) }
     
@@ -332,24 +332,24 @@ if ($LASTEXITCODE -eq 0) {
         }
     }
 } else {
-    Write-Host "✗ Backup failed!" -ForegroundColor Red
+    Write-Host "Backup failed!" -ForegroundColor Red
     exit 1
 }
 ```
 
-Uso:
+Usage:
 
 ```powershell
-# Backup con configuración por defecto
+# Backup with default configuration
 .\backup-oracle.ps1
 
-# Backup personalizado
+# Custom backup
 .\backup-oracle.ps1 -BackupDir "D:\Backups\Oracle" -RetentionDays 30
 ```
 
 ---
 
-## Referencias
+## References
 
 - [Docker Volumes Documentation](https://docs.docker.com/storage/volumes/)
 - [Oracle Database Backup Strategies](https://docs.oracle.com/en/database/oracle/oracle-database/)
